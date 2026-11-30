@@ -1,0 +1,697 @@
+<html lang="en">
+<head>
+<link href="../../../../assets/css/mini-default.css" rel="stylesheet"/>
+<link href="../../../../assets/css/style.css" rel="stylesheet"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta charset="utf-8"/>
+<title>4.1.2.7.2 Material Layer Set - IFC 4.4.0.0 Documentation</title>
+<link href="../../../../assets/img/favicon.ico" rel="icon" type="image/x-icon"/>
+<link href="../../../.." id="site-root"/>
+<script>window.is_iso = false;</script>
+</head>
+<body class="">
+<div class="container">
+<div class="row">
+<header>
+<div><img src="../../../../assets/img/buildingSMART_RGB_IFC4_4_v4_transparent.png"/></div>
+<p class="header-title">IFC 4.4.0.0 build 20261129 (IFC4X4_PREVIEW_20261129)
+                            <small style="background-color: #fbb4ae;">⚠ Preview version - backwards incompatible changes are likely</small>
+</p>
+<button aria-controls="header-menu" aria-expanded="false" aria-label="Toggle header menu" class="header-menu-toggle" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') !== 'true')" type="button">☰</button>
+<ul id="header-menu">
+<li>
+<select id="language-selector" onchange="setLanguagePreference(this.value)" style="border: none; background: none; color: inherit;">
+<option selected="" value="english-default">
+                                🌐 English (default)
+                        </option>
+<option value="arabic">
+                        🇸🇦 Arabic
+                        </option>
+<option value="chinese-simplified">
+                        🇨🇳 Chinese Simplified
+                        </option>
+<option value="croatian">
+                        🇭🇷 Croatian
+                        </option>
+<option value="czech">
+                        🇨🇿 Czech
+                        </option>
+<option value="danish">
+                        🇩🇰 Danish
+                        </option>
+<option value="dutch">
+                        🇳🇱 Dutch
+                        </option>
+<option value="finnish">
+                        🇫🇮 Finnish
+                        </option>
+<option value="french">
+                        🇫🇷 French
+                        </option>
+<option value="german">
+                        🇩🇪 German
+                        </option>
+<option value="greek">
+                        🇬🇷 Greek
+                        </option>
+<option value="hindi">
+                        🇮🇳 Hindi
+                        </option>
+<option value="icelandic">
+                        🇮🇸 Icelandic
+                        </option>
+<option value="italian">
+                        🇮🇹 Italian
+                        </option>
+<option value="japanese">
+                        🇯🇵 Japanese
+                        </option>
+<option value="korean">
+                        🇰🇷 Korean
+                        </option>
+<option value="lithuanian">
+                        🇱🇹 Lithuanian
+                        </option>
+<option value="norwegian">
+                        🇳🇴 Norwegian
+                        </option>
+<option value="polish">
+                        🇵🇱 Polish
+                        </option>
+<option value="portuguese">
+                        🇵🇹 Portuguese
+                        </option>
+<option value="portuguese-brazilian">
+                        🇧🇷 Portuguese, Brazilian
+                        </option>
+<option value="romanian">
+                        🇷🇴 Romanian
+                        </option>
+<option value="serbian">
+                        🇷🇸 Serbian
+                        </option>
+<option value="slovenian">
+                        🇸🇮 Slovenian
+                        </option>
+<option value="spanish">
+                        🇪🇸 Spanish
+                        </option>
+<option value="swedish">
+                        🇸🇪 Swedish
+                        </option>
+<option value="turkish">
+                        🇹🇷 Turkish
+                        </option>
+</select>
+</li>
+<li>
+<a href="https://github.com/buildingSMART/IFC4.x-development/issues/">
+<i data-feather="message-circle"></i>
+                                Help suggest improvements
+                            </a>
+</li>
+<li>
+<a href="https://forums.buildingsmart.org/">
+<i data-feather="help-circle"></i>
+                            Get user or developer support
+                        </a>
+</li>
+<!--
+                    <li>
+                        <a href="#todo">
+                            <i data-feather="code"></i>
+                            Get started with software development
+                        </a>
+                    </li>
+                    -->
+</ul>
+</header>
+</div>
+<div class="row">
+<div class="col-md-2">
+<form action="../../../../search.html" class="search" method="get" style="padding:0px;">
+<div class="row">
+<div class="col-md-8">
+<input class="search-input" name="query" placeholder="Search" type="text" value=""/>
+</div>
+<div class="col-md-4">
+<button class="primary" type="submit" value="Search">
+<span class="icon-search inverse"></span>
+</button>
+</div>
+</div>
+</form>
+<nav>
+<div>
+<a href="../../../..">
+                             Cover
+                        </a>
+<a href="../../../../toc.html">
+                             Contents
+                        </a>
+<a href="../../../../content/foreword.html">
+                             Foreword
+                        </a>
+<a href="../../../../content/introduction.html">
+                             Introduction
+                        </a>
+</div>
+<div>
+<a href="../../../../content/scope.html">
+                            1 Scope
+                        </a>
+<a href="../../../../content/normative_references.html">
+                            2 Normative references
+                        </a>
+<a href="../../../../content/terms_and_definitions.html">
+                            3 Terms, definitions, and abbreviated terms
+                        </a>
+<a class="current" href="../../../content.html">
+                            4 Fundamental concepts and assumptions
+                        </a>
+<a href="../../../../chapter-5.html">
+                            5 Core data schemas
+                        </a>
+<a href="../../../../chapter-6.html">
+                            6 Shared element data schemas
+                        </a>
+<a href="../../../../chapter-7.html">
+                            7 Domain specific data schemas
+                        </a>
+<a href="../../../../chapter-8.html">
+                            8 Resource definition data schemas
+                        </a>
+</div>
+<div>
+<a href="../../../../annex-a.html">
+                            A Computer interpretable listings
+                        </a>
+<a href="../../../../annex-b.html">
+                            B Alphabetical listings
+                        </a>
+<a href="../../../../annex-c.html">
+                            C Inheritance listings
+                        </a>
+<a href="../../../../annex-d.html">
+                            D Diagrams
+                        </a>
+<a href="../../../../annex-e.html">
+                            E Examples
+                        </a>
+<a href="../../../../annex-f.html">
+                            F Change logs
+                        </a>
+</div>
+<div>
+<a href="../../../../content/bibliography.html">
+                             Bibliography
+                        </a>
+<a href="../../../../indices.html">
+                             Index
+                        </a>
+</div>
+</nav>
+</div>
+<div class="col-md-8" id="main-content">
+<h1>4.1.2.7.2 Material Layer Set</h1>
+<p>Material layer sets are associated with products or product types to indicate a parametric specification of layers having specified thickness filling a boundary defined on the product, or the occurrences of the product type. Examples of such products or product types are slabs, walls, and plates.</p>
+<p class="search-skip">
+    The following diagram shows the generic classes and relationships used when applying this concept.
+</p>
+<figure><a class="anchor" id="Figure-4.1.2.7.2.A"></a><div class="concept-diagram-canvas" data-diagram="concept">
+
+<svg height="579px" viewbox="0.00 0.00 2054.00 774.00" width="1539px" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" id="graph0" transform="scale(1 1) rotate(0) translate(4 770)">
+<title>%3</title>
+<polygon fill="transparent" points="-4,4 -4,-770 2050,-770 2050,4 -4,4" stroke="transparent"></polygon>
+<!-- IfcObjectDefinition -->
+<g class="node" id="node1">
+<title>IfcObjectDefinition</title>
+<g id="a_node1_0"><a xlink:href="../../../../lexical/IfcObjectDefinition.html" xlink:title="IfcObjectDefinition">
+<polygon fill="#1976d2" points="8,-728 8,-762 258,-762 258,-728 8,-728" stroke="transparent"></polygon>
+<polyline fill="none" points="8,-728 258,-728 " stroke="black"></polyline>
+<text fill="white" font-family="Arial" font-size="20.00" font-weight="bold" text-anchor="start" x="14" y="-741">IfcObjectDefinition</text>
+</a>
+</g>
+<polygon fill="#1976d2" points="258,-728 258,-762 302,-762 302,-728 258,-728" stroke="transparent"></polygon>
+<polyline fill="none" points="258,-728 302,-728 " stroke="black"></polyline>
+<polygon fill="white" points="8,-698 8,-728 258,-728 258,-698 8,-698" stroke="transparent"></polygon>
+<polyline fill="none" points="8,-698 258,-698 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="14" y="-709.2">1. GlobalId</text>
+<polygon fill="white" points="258,-698 258,-728 302,-728 302,-698 258,-698" stroke="transparent"></polygon>
+<polyline fill="none" points="258,-698 302,-698 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="264" y="-709.2">[1:1]</text>
+<polygon fill="white" points="8,-668 8,-698 258,-698 258,-668 8,-668" stroke="transparent"></polygon>
+<polyline fill="none" points="8,-668 258,-668 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="14" y="-679.2">2. OwnerHistory</text>
+<polygon fill="white" points="258,-668 258,-698 302,-698 302,-668 258,-668" stroke="transparent"></polygon>
+<polyline fill="none" points="258,-668 302,-668 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="264" y="-679.2">[0:1]</text>
+<polygon fill="white" points="8,-638 8,-668 258,-668 258,-638 8,-638" stroke="transparent"></polygon>
+<polyline fill="none" points="8,-638 258,-638 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="14" y="-649.2">3. Name</text>
+<polygon fill="white" points="258,-638 258,-668 302,-668 302,-638 258,-638" stroke="transparent"></polygon>
+<polyline fill="none" points="258,-638 302,-638 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="264" y="-649.2">[0:1]</text>
+<polygon fill="white" points="8,-608 8,-638 258,-638 258,-608 8,-608" stroke="transparent"></polygon>
+<polyline fill="none" points="8,-608 258,-608 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="14" y="-619.2">4. Description</text>
+<polygon fill="white" points="258,-608 258,-638 302,-638 302,-608 258,-608" stroke="transparent"></polygon>
+<polyline fill="none" points="258,-608 302,-608 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="264" y="-619.2">[0:1]</text>
+<polygon fill="white" points="8,-578 8,-608 258,-608 258,-578 8,-578" stroke="transparent"></polygon>
+<polyline fill="none" points="8,-578 258,-578 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="14" y="-589.2">      Decomposes</text>
+<polygon fill="white" points="258,-578 258,-608 302,-608 302,-578 258,-578" stroke="transparent"></polygon>
+<polyline fill="none" points="258,-578 302,-578 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="264" y="-589.2">[0:1]</text>
+<polygon fill="white" points="8,-548 8,-578 258,-578 258,-548 8,-548" stroke="transparent"></polygon>
+<polyline fill="none" points="8,-548 258,-548 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="14" y="-559.2">      HasAssignments</text>
+<polygon fill="white" points="258,-548 258,-578 302,-578 302,-548 258,-548" stroke="transparent"></polygon>
+<polyline fill="none" points="258,-548 302,-548 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="264" y="-559.2">[0:?]</text>
+<polygon fill="#dddddd" points="8,-518 8,-548 258,-548 258,-518 8,-518" stroke="transparent"></polygon>
+<polyline fill="none" points="8,-518 258,-518 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="14" y="-529.2">      HasAssociations</text>
+<polygon fill="#dddddd" points="258,-518 258,-548 302,-548 302,-518 258,-518" stroke="transparent"></polygon>
+<polyline fill="none" points="258,-518 302,-518 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="264" y="-529.2">[0:?]</text>
+<polygon fill="white" points="8,-488 8,-518 258,-518 258,-488 8,-488" stroke="transparent"></polygon>
+<polyline fill="none" points="8,-488 258,-488 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="14" y="-499.2">      HasContext</text>
+<polygon fill="white" points="258,-488 258,-518 302,-518 302,-488 258,-488" stroke="transparent"></polygon>
+<polyline fill="none" points="258,-488 302,-488 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="264" y="-499.2">[0:1]</text>
+<polygon fill="white" points="8,-458 8,-488 258,-488 258,-458 8,-458" stroke="transparent"></polygon>
+<polyline fill="none" points="8,-458 258,-458 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="14" y="-469.2">      IsDecomposedBy</text>
+<polygon fill="white" points="258,-458 258,-488 302,-488 302,-458 258,-458" stroke="transparent"></polygon>
+<polyline fill="none" points="258,-458 302,-458 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="264" y="-469.2">[0:?]</text>
+<polygon fill="white" points="8,-428 8,-458 258,-458 258,-428 8,-428" stroke="transparent"></polygon>
+<polyline fill="none" points="8,-428 258,-428 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="14" y="-439.2">      IsNestedBy</text>
+<polygon fill="white" points="258,-428 258,-458 302,-458 302,-428 258,-428" stroke="transparent"></polygon>
+<polyline fill="none" points="258,-428 302,-428 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="264" y="-439.2">[0:?]</text>
+<polygon fill="white" points="8,-398 8,-428 258,-428 258,-398 8,-398" stroke="transparent"></polygon>
+<polyline fill="none" points="8,-398 258,-398 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="14" y="-409.2">      Nests</text>
+<polygon fill="white" points="258,-398 258,-428 302,-428 302,-398 258,-398" stroke="transparent"></polygon>
+<polyline fill="none" points="258,-398 302,-398 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="264" y="-409.2">[0:1]</text>
+</g>
+<!-- IfcRelAssociatesMaterial -->
+<g class="node" id="node2">
+<title>IfcRelAssociatesMaterial</title>
+<g id="a_node2_1"><a xlink:href="../../../../lexical/IfcRelAssociatesMaterial.html" xlink:title="IfcRelAssociatesMaterial">
+<polygon fill="#1976d2" points="354,-668 354,-702 604,-702 604,-668 354,-668" stroke="transparent"></polygon>
+<polyline fill="none" points="354,-668 604,-668 " stroke="black"></polyline>
+<text fill="white" font-family="Arial" font-size="20.00" font-weight="bold" text-anchor="start" x="360" y="-681">IfcRelAssociatesMaterial</text>
+</a>
+</g>
+<polygon fill="#1976d2" points="604,-668 604,-702 648,-702 648,-668 604,-668" stroke="transparent"></polygon>
+<polyline fill="none" points="604,-668 648,-668 " stroke="black"></polyline>
+<polygon fill="white" points="354,-638 354,-668 604,-668 604,-638 354,-638" stroke="transparent"></polygon>
+<polyline fill="none" points="354,-638 604,-638 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="360" y="-649.2">1. GlobalId</text>
+<polygon fill="white" points="604,-638 604,-668 648,-668 648,-638 604,-638" stroke="transparent"></polygon>
+<polyline fill="none" points="604,-638 648,-638 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="610" y="-649.2">[1:1]</text>
+<polygon fill="white" points="354,-608 354,-638 604,-638 604,-608 354,-608" stroke="transparent"></polygon>
+<polyline fill="none" points="354,-608 604,-608 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="360" y="-619.2">2. OwnerHistory</text>
+<polygon fill="white" points="604,-608 604,-638 648,-638 648,-608 604,-608" stroke="transparent"></polygon>
+<polyline fill="none" points="604,-608 648,-608 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="610" y="-619.2">[0:1]</text>
+<polygon fill="white" points="354,-578 354,-608 604,-608 604,-578 354,-578" stroke="transparent"></polygon>
+<polyline fill="none" points="354,-578 604,-578 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="360" y="-589.2">3. Name</text>
+<polygon fill="white" points="604,-578 604,-608 648,-608 648,-578 604,-578" stroke="transparent"></polygon>
+<polyline fill="none" points="604,-578 648,-578 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="610" y="-589.2">[0:1]</text>
+<polygon fill="white" points="354,-548 354,-578 604,-578 604,-548 354,-548" stroke="transparent"></polygon>
+<polyline fill="none" points="354,-548 604,-548 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="360" y="-559.2">4. Description</text>
+<polygon fill="white" points="604,-548 604,-578 648,-578 648,-548 604,-548" stroke="transparent"></polygon>
+<polyline fill="none" points="604,-548 648,-548 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="610" y="-559.2">[0:1]</text>
+<polygon fill="#dddddd" points="354,-518 354,-548 604,-548 604,-518 354,-518" stroke="transparent"></polygon>
+<polyline fill="none" points="354,-518 604,-518 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="360" y="-529.2">5. RelatedObjects</text>
+<polygon fill="#dddddd" points="604,-518 604,-548 648,-548 648,-518 604,-518" stroke="transparent"></polygon>
+<polyline fill="none" points="604,-518 648,-518 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="610" y="-529.2">[1:?]</text>
+<polygon fill="#dddddd" points="354,-488 354,-518 604,-518 604,-488 354,-488" stroke="transparent"></polygon>
+<polyline fill="none" points="354,-488 604,-488 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="360" y="-499.2">6. RelatingMaterial</text>
+<polygon fill="#dddddd" points="604,-488 604,-518 648,-518 648,-488 604,-488" stroke="transparent"></polygon>
+<polyline fill="none" points="604,-488 648,-488 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="610" y="-499.2">[1:1]</text>
+</g>
+<!-- IfcObjectDefinition&#45;&gt;IfcRelAssociatesMaterial -->
+<g class="edge" id="edge1">
+<title>IfcObjectDefinition:HasAssociations1-&gt;IfcRelAssociatesMaterial:RelatedObjects0</title>
+<path d="M313.12,-533C327.73,-533 353,-533 353,-533" fill="none" stroke="black"></path>
+<polygon fill="black" points="313,-529.5 303,-533 313,-536.5 313,-529.5" stroke="black"></polygon>
+</g>
+<!-- IfcMaterialLayerSet -->
+<g class="node" id="node3">
+<title>IfcMaterialLayerSet</title>
+<g id="a_node3_2"><a xlink:href="../../../../lexical/IfcMaterialLayerSet.html" xlink:title="IfcMaterialLayerSet">
+<polygon fill="#1976d2" points="700,-486 700,-520 950,-520 950,-486 700,-486" stroke="transparent"></polygon>
+<polyline fill="none" points="700,-486 950,-486 " stroke="black"></polyline>
+<text fill="white" font-family="Arial" font-size="20.00" font-weight="bold" text-anchor="start" x="706" y="-499">IfcMaterialLayerSet</text>
+</a>
+</g>
+<polygon fill="#1976d2" points="950,-486 950,-520 994,-520 994,-486 950,-486" stroke="transparent"></polygon>
+<polyline fill="none" points="950,-486 994,-486 " stroke="black"></polyline>
+<polygon fill="white" points="700,-456 700,-486 950,-486 950,-456 700,-456" stroke="transparent"></polygon>
+<polyline fill="none" points="700,-456 950,-456 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="706" y="-467.2">      AssociatedTo</text>
+<polygon fill="white" points="950,-456 950,-486 994,-486 994,-456 950,-456" stroke="transparent"></polygon>
+<polyline fill="none" points="950,-456 994,-456 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="956" y="-467.2">[0:?]</text>
+<polygon fill="white" points="700,-426 700,-456 950,-456 950,-426 700,-426" stroke="transparent"></polygon>
+<polyline fill="none" points="700,-426 950,-426 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="706" y="-437.2">      HasExternalReferences</text>
+<polygon fill="white" points="950,-426 950,-456 994,-456 994,-426 950,-426" stroke="transparent"></polygon>
+<polyline fill="none" points="950,-426 994,-426 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="956" y="-437.2">[0:?]</text>
+<polygon fill="white" points="700,-396 700,-426 950,-426 950,-396 700,-396" stroke="transparent"></polygon>
+<polyline fill="none" points="700,-396 950,-396 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="706" y="-407.2">      HasProperties</text>
+<polygon fill="white" points="950,-396 950,-426 994,-426 994,-396 950,-396" stroke="transparent"></polygon>
+<polyline fill="none" points="950,-396 994,-396 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="956" y="-407.2">[0:?]</text>
+<polygon fill="#dddddd" points="700,-366 700,-396 950,-396 950,-366 700,-366" stroke="transparent"></polygon>
+<polyline fill="none" points="700,-366 950,-366 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="706" y="-377.2">1. MaterialLayers</text>
+<polygon fill="#dddddd" points="950,-366 950,-396 994,-396 994,-366 950,-366" stroke="transparent"></polygon>
+<polyline fill="none" points="950,-366 994,-366 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="956" y="-377.2">[1:?]</text>
+<polygon fill="white" points="700,-336 700,-366 950,-366 950,-336 700,-336" stroke="transparent"></polygon>
+<polyline fill="none" points="700,-336 950,-336 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="706" y="-347.2">2. LayerSetName</text>
+<polygon fill="white" points="950,-336 950,-366 994,-366 994,-336 950,-336" stroke="transparent"></polygon>
+<polyline fill="none" points="950,-336 994,-336 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="956" y="-347.2">[0:1]</text>
+<polygon fill="white" points="700,-306 700,-336 950,-336 950,-306 700,-306" stroke="transparent"></polygon>
+<polyline fill="none" points="700,-306 950,-306 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="706" y="-317.2">3. Description</text>
+<polygon fill="white" points="950,-306 950,-336 994,-336 994,-306 950,-306" stroke="transparent"></polygon>
+<polyline fill="none" points="950,-306 994,-306 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="956" y="-317.2">[0:1]</text>
+</g>
+<!-- IfcRelAssociatesMaterial&#45;&gt;IfcMaterialLayerSet -->
+<g class="edge" id="edge2">
+<title>IfcRelAssociatesMaterial:RelatingMaterial1-&gt;IfcMaterialLayerSet:IfcMaterialLayerSet0</title>
+<path d="M649,-503C649,-503 674.27,-503 688.88,-503" fill="none" stroke="black"></path>
+<polygon fill="black" points="689,-506.5 699,-503 689,-499.5 689,-506.5" stroke="black"></polygon>
+</g>
+<!-- IfcMaterialLayer -->
+<g class="node" id="node4">
+<title>IfcMaterialLayer</title>
+<g id="a_node4_3"><a xlink:href="../../../../lexical/IfcMaterialLayer.html" xlink:title="IfcMaterialLayer">
+<polygon fill="#1976d2" points="1046,-364 1046,-398 1296,-398 1296,-364 1046,-364" stroke="transparent"></polygon>
+<polyline fill="none" points="1046,-364 1296,-364 " stroke="black"></polyline>
+<text fill="white" font-family="Arial" font-size="20.00" font-weight="bold" text-anchor="start" x="1052" y="-377">IfcMaterialLayer</text>
+</a>
+</g>
+<polygon fill="#1976d2" points="1296,-364 1296,-398 1340,-398 1340,-364 1296,-364" stroke="transparent"></polygon>
+<polyline fill="none" points="1296,-364 1340,-364 " stroke="black"></polyline>
+<polygon fill="white" points="1046,-334 1046,-364 1296,-364 1296,-334 1046,-334" stroke="transparent"></polygon>
+<polyline fill="none" points="1046,-334 1296,-334 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="1052" y="-345.2">      AssociatedTo</text>
+<polygon fill="white" points="1296,-334 1296,-364 1340,-364 1340,-334 1296,-334" stroke="transparent"></polygon>
+<polyline fill="none" points="1296,-334 1340,-334 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="1302" y="-345.2">[0:?]</text>
+<polygon fill="white" points="1046,-304 1046,-334 1296,-334 1296,-304 1046,-304" stroke="transparent"></polygon>
+<polyline fill="none" points="1046,-304 1296,-304 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="1052" y="-315.2">      HasExternalReferences</text>
+<polygon fill="white" points="1296,-304 1296,-334 1340,-334 1340,-304 1296,-304" stroke="transparent"></polygon>
+<polyline fill="none" points="1296,-304 1340,-304 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="1302" y="-315.2">[0:?]</text>
+<polygon fill="white" points="1046,-274 1046,-304 1296,-304 1296,-274 1046,-274" stroke="transparent"></polygon>
+<polyline fill="none" points="1046,-274 1296,-274 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="1052" y="-285.2">      HasProperties</text>
+<polygon fill="white" points="1296,-274 1296,-304 1340,-304 1340,-274 1296,-274" stroke="transparent"></polygon>
+<polyline fill="none" points="1296,-274 1340,-274 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="1302" y="-285.2">[0:?]</text>
+<polygon fill="#dddddd" points="1046,-244 1046,-274 1296,-274 1296,-244 1046,-244" stroke="transparent"></polygon>
+<polyline fill="none" points="1046,-244 1296,-244 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="1052" y="-255.2">1. Material</text>
+<polygon fill="#dddddd" points="1296,-244 1296,-274 1340,-274 1340,-244 1296,-244" stroke="transparent"></polygon>
+<polyline fill="none" points="1296,-244 1340,-244 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="1302" y="-255.2">[0:1]</text>
+<polygon fill="#dddddd" points="1046,-214 1046,-244 1296,-244 1296,-214 1046,-214" stroke="transparent"></polygon>
+<polyline fill="none" points="1046,-214 1296,-214 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="1052" y="-225.2">2. LayerThickness</text>
+<polygon fill="#dddddd" points="1296,-214 1296,-244 1340,-244 1340,-214 1296,-214" stroke="transparent"></polygon>
+<polyline fill="none" points="1296,-214 1340,-214 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="1302" y="-225.2">[1:1]</text>
+<polygon fill="white" points="1046,-184 1046,-214 1296,-214 1296,-184 1046,-184" stroke="transparent"></polygon>
+<polyline fill="none" points="1046,-184 1296,-184 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="1052" y="-195.2">3. IsVentilated</text>
+<polygon fill="white" points="1296,-184 1296,-214 1340,-214 1340,-184 1296,-184" stroke="transparent"></polygon>
+<polyline fill="none" points="1296,-184 1340,-184 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="1302" y="-195.2">[0:1]</text>
+<polygon fill="#eeeeee" points="1046,-154 1046,-184 1296,-184 1296,-154 1046,-154" stroke="transparent"></polygon>
+<polyline fill="none" points="1046,-154 1296,-154 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" font-weight="bold" text-anchor="start" x="1149" y="-166.2">Name</text>
+<polygon fill="#eeeeee" points="1296,-154 1296,-184 1340,-184 1340,-154 1296,-154" stroke="transparent"></polygon>
+<polyline fill="none" points="1296,-154 1340,-154 " stroke="black"></polyline>
+<polygon fill="#dddddd" points="1046,-124 1046,-154 1296,-154 1296,-124 1046,-124" stroke="transparent"></polygon>
+<polyline fill="none" points="1046,-124 1296,-124 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="1052" y="-135.2">4. Name</text>
+<polygon fill="#dddddd" points="1296,-124 1296,-154 1340,-154 1340,-124 1296,-124" stroke="transparent"></polygon>
+<polyline fill="none" points="1296,-124 1340,-124 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="1302" y="-135.2">[0:1]</text>
+<polygon fill="white" points="1046,-94 1046,-124 1296,-124 1296,-94 1046,-94" stroke="transparent"></polygon>
+<polyline fill="none" points="1046,-94 1296,-94 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="1052" y="-105.2">5. Description</text>
+<polygon fill="white" points="1296,-94 1296,-124 1340,-124 1340,-94 1296,-94" stroke="transparent"></polygon>
+<polyline fill="none" points="1296,-94 1340,-94 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="1302" y="-105.2">[0:1]</text>
+<polygon fill="white" points="1046,-64 1046,-94 1296,-94 1296,-64 1046,-64" stroke="transparent"></polygon>
+<polyline fill="none" points="1046,-64 1296,-64 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="1052" y="-75.2">6. Category</text>
+<polygon fill="white" points="1296,-64 1296,-94 1340,-94 1340,-64 1296,-64" stroke="transparent"></polygon>
+<polyline fill="none" points="1296,-64 1340,-64 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="1302" y="-75.2">[0:1]</text>
+<polygon fill="white" points="1046,-34 1046,-64 1296,-64 1296,-34 1046,-34" stroke="transparent"></polygon>
+<polyline fill="none" points="1046,-34 1296,-34 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="1052" y="-45.2">7. Priority</text>
+<polygon fill="white" points="1296,-34 1296,-64 1340,-64 1340,-34 1296,-34" stroke="transparent"></polygon>
+<polyline fill="none" points="1296,-34 1340,-34 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="1302" y="-45.2">[0:1]</text>
+<polygon fill="white" points="1046,-4 1046,-34 1296,-34 1296,-4 1046,-4" stroke="transparent"></polygon>
+<polyline fill="none" points="1046,-4 1296,-4 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="1052" y="-15.2">      ToMaterialLayerSet</text>
+<polygon fill="white" points="1296,-4 1296,-34 1340,-34 1340,-4 1296,-4" stroke="transparent"></polygon>
+<polyline fill="none" points="1296,-4 1340,-4 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="1302" y="-15.2">[1:1]</text>
+</g>
+<!-- IfcMaterialLayerSet&#45;&gt;IfcMaterialLayer -->
+<g class="edge" id="edge3">
+<title>IfcMaterialLayerSet:MaterialLayers1-&gt;IfcMaterialLayer:IfcMaterialLayer0</title>
+<path d="M995,-381C995,-381 1020.27,-381 1034.88,-381" fill="none" stroke="black"></path>
+<polygon fill="black" points="1035,-384.5 1045,-381 1035,-377.5 1035,-384.5" stroke="black"></polygon>
+</g>
+<!-- IfcLabel_0 -->
+<g class="node" id="node5">
+<title>IfcLabel_0</title>
+<g id="a_node5_4"><a xlink:href="../../../../lexical/IfcLabel.html" xlink:title="IfcLabel">
+<polygon fill="#1976d2" points="1419,-152 1419,-186 1669,-186 1669,-152 1419,-152" stroke="transparent"></polygon>
+<polyline fill="none" points="1419,-152 1669,-152 " stroke="black"></polyline>
+<text fill="white" font-family="Arial" font-size="20.00" font-weight="bold" text-anchor="start" x="1425" y="-165">IfcLabel</text>
+</a>
+</g>
+<polygon fill="#1976d2" points="1669,-152 1669,-186 1689,-186 1689,-152 1669,-152" stroke="transparent"></polygon>
+<polyline fill="none" points="1669,-152 1689,-152 " stroke="black"></polyline>
+</g>
+<!-- IfcMaterialLayer&#45;&gt;IfcLabel_0 -->
+<g class="edge" id="edge4">
+<title>IfcMaterialLayer:Name1-&gt;IfcLabel_0:IfcLabel0</title>
+<path d="M1341,-169C1341,-169 1387.06,-169 1407.93,-169" fill="none" stroke="black"></path>
+<polygon fill="black" points="1408,-172.5 1418,-169 1408,-165.5 1408,-172.5" stroke="black"></polygon>
+</g>
+<!-- IfcMaterial_0 -->
+<g class="node" id="node6">
+<title>IfcMaterial_0</title>
+<g id="a_node6_5"><a xlink:href="../../../../lexical/IfcMaterial.html" xlink:title="IfcMaterial">
+<polygon fill="#1976d2" points="1407,-555 1407,-589 1657,-589 1657,-555 1407,-555" stroke="transparent"></polygon>
+<polyline fill="none" points="1407,-555 1657,-555 " stroke="black"></polyline>
+<text fill="white" font-family="Arial" font-size="20.00" font-weight="bold" text-anchor="start" x="1413" y="-568">IfcMaterial</text>
+</a>
+</g>
+<polygon fill="#1976d2" points="1657,-555 1657,-589 1701,-589 1701,-555 1657,-555" stroke="transparent"></polygon>
+<polyline fill="none" points="1657,-555 1701,-555 " stroke="black"></polyline>
+<polygon fill="white" points="1407,-525 1407,-555 1657,-555 1657,-525 1407,-525" stroke="transparent"></polygon>
+<polyline fill="none" points="1407,-525 1657,-525 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="1413" y="-536.2">      AssociatedTo</text>
+<polygon fill="white" points="1657,-525 1657,-555 1701,-555 1701,-525 1657,-525" stroke="transparent"></polygon>
+<polyline fill="none" points="1657,-525 1701,-525 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="1663" y="-536.2">[0:?]</text>
+<polygon fill="white" points="1407,-495 1407,-525 1657,-525 1657,-495 1407,-495" stroke="transparent"></polygon>
+<polyline fill="none" points="1407,-495 1657,-495 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="1413" y="-506.2">      HasExternalReferences</text>
+<polygon fill="white" points="1657,-495 1657,-525 1701,-525 1701,-495 1657,-495" stroke="transparent"></polygon>
+<polyline fill="none" points="1657,-495 1701,-495 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="1663" y="-506.2">[0:?]</text>
+<polygon fill="white" points="1407,-465 1407,-495 1657,-495 1657,-465 1407,-465" stroke="transparent"></polygon>
+<polyline fill="none" points="1407,-465 1657,-465 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="1413" y="-476.2">      HasProperties</text>
+<polygon fill="white" points="1657,-465 1657,-495 1701,-495 1701,-465 1657,-465" stroke="transparent"></polygon>
+<polyline fill="none" points="1657,-465 1701,-465 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="1663" y="-476.2">[0:?]</text>
+<polygon fill="#eeeeee" points="1407,-435 1407,-465 1657,-465 1657,-435 1407,-435" stroke="transparent"></polygon>
+<polyline fill="none" points="1407,-435 1657,-435 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" font-weight="bold" text-anchor="start" x="1510" y="-447.2">Name</text>
+<polygon fill="#eeeeee" points="1657,-435 1657,-465 1701,-465 1701,-435 1657,-435" stroke="transparent"></polygon>
+<polyline fill="none" points="1657,-435 1701,-435 " stroke="black"></polyline>
+<polygon fill="#dddddd" points="1407,-405 1407,-435 1657,-435 1657,-405 1407,-405" stroke="transparent"></polygon>
+<polyline fill="none" points="1407,-405 1657,-405 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="1413" y="-416.2">1. Name</text>
+<polygon fill="#dddddd" points="1657,-405 1657,-435 1701,-435 1701,-405 1657,-405" stroke="transparent"></polygon>
+<polyline fill="none" points="1657,-405 1701,-405 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="1663" y="-416.2">[1:1]</text>
+<polygon fill="white" points="1407,-375 1407,-405 1657,-405 1657,-375 1407,-375" stroke="transparent"></polygon>
+<polyline fill="none" points="1407,-375 1657,-375 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="1413" y="-386.2">2. Description</text>
+<polygon fill="white" points="1657,-375 1657,-405 1701,-405 1701,-375 1657,-375" stroke="transparent"></polygon>
+<polyline fill="none" points="1657,-375 1701,-375 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="1663" y="-386.2">[0:1]</text>
+<polygon fill="white" points="1407,-345 1407,-375 1657,-375 1657,-345 1407,-345" stroke="transparent"></polygon>
+<polyline fill="none" points="1407,-345 1657,-345 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="1413" y="-356.2">3. Category</text>
+<polygon fill="white" points="1657,-345 1657,-375 1701,-375 1701,-345 1657,-345" stroke="transparent"></polygon>
+<polyline fill="none" points="1657,-345 1701,-345 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="1663" y="-356.2">[0:1]</text>
+<polygon fill="white" points="1407,-315 1407,-345 1657,-345 1657,-315 1407,-315" stroke="transparent"></polygon>
+<polyline fill="none" points="1407,-315 1657,-315 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="1413" y="-326.2">      HasRepresentation</text>
+<polygon fill="white" points="1657,-315 1657,-345 1701,-345 1701,-315 1657,-315" stroke="transparent"></polygon>
+<polyline fill="none" points="1657,-315 1701,-315 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="1663" y="-326.2">[0:1]</text>
+<polygon fill="white" points="1407,-285 1407,-315 1657,-315 1657,-285 1407,-285" stroke="transparent"></polygon>
+<polyline fill="none" points="1407,-285 1657,-285 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="1413" y="-296.2">      IsRelatedWith</text>
+<polygon fill="white" points="1657,-285 1657,-315 1701,-315 1701,-285 1657,-285" stroke="transparent"></polygon>
+<polyline fill="none" points="1657,-285 1701,-285 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="1663" y="-296.2">[0:?]</text>
+<polygon fill="white" points="1407,-255 1407,-285 1657,-285 1657,-255 1407,-255" stroke="transparent"></polygon>
+<polyline fill="none" points="1407,-255 1657,-255 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="1413" y="-266.2">      RelatesTo</text>
+<polygon fill="white" points="1657,-255 1657,-285 1701,-285 1701,-255 1657,-255" stroke="transparent"></polygon>
+<polyline fill="none" points="1657,-255 1701,-255 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="1663" y="-266.2">[0:1]</text>
+</g>
+<!-- IfcMaterialLayer&#45;&gt;IfcMaterial_0 -->
+<g class="edge" id="edge5">
+<title>IfcMaterialLayer:Material1-&gt;IfcMaterial_0:IfcMaterial0</title>
+<path d="M1341,-259C1341,-259 1392.79,-508.37 1403.91,-561.94" fill="none" stroke="black"></path>
+<polygon fill="black" points="1400.54,-562.92 1406,-572 1407.39,-561.5 1400.54,-562.92" stroke="black"></polygon>
+</g>
+<!-- IfcNonNegativeLengthMeasure -->
+<g class="node" id="node7">
+<title>IfcNonNegativeLengthMeasure</title>
+<g id="a_node7_6"><a xlink:href="../../../../lexical/IfcNonNegativeLengthMeasure.html" xlink:title="IfcNonNegativeLengthMeasure">
+<polygon fill="#1976d2" points="1392,-206 1392,-240 1696,-240 1696,-206 1392,-206" stroke="transparent"></polygon>
+<polyline fill="none" points="1392,-206 1696,-206 " stroke="black"></polyline>
+<text fill="white" font-family="Arial" font-size="20.00" font-weight="bold" text-anchor="start" x="1398" y="-219">IfcNonNegativeLengthMeasure</text>
+</a>
+</g>
+<polygon fill="#1976d2" points="1696,-206 1696,-240 1716,-240 1716,-206 1696,-206" stroke="transparent"></polygon>
+<polyline fill="none" points="1696,-206 1716,-206 " stroke="black"></polyline>
+</g>
+<!-- IfcMaterialLayer&#45;&gt;IfcNonNegativeLengthMeasure -->
+<g class="edge" id="edge6">
+<title>IfcMaterialLayer:LayerThickness1-&gt;IfcNonNegativeLengthMeasure:IfcNonNegativeLengthMeasure0</title>
+<path d="M1341,-229C1341,-229 1366.27,-225.97 1380.88,-224.21" fill="none" stroke="black"></path>
+<polygon fill="black" points="1381.49,-227.67 1391,-223 1380.65,-220.72 1381.49,-227.67" stroke="black"></polygon>
+</g>
+<!-- IfcLabel_1 -->
+<g class="node" id="node8">
+<title>IfcLabel_1</title>
+<g id="a_node8_7"><a xlink:href="../../../../lexical/IfcLabel.html" xlink:title="IfcLabel">
+<polygon fill="#1976d2" points="1768,-433 1768,-467 2018,-467 2018,-433 1768,-433" stroke="transparent"></polygon>
+<polyline fill="none" points="1768,-433 2018,-433 " stroke="black"></polyline>
+<text fill="white" font-family="Arial" font-size="20.00" font-weight="bold" text-anchor="start" x="1774" y="-446">IfcLabel</text>
+</a>
+</g>
+<polygon fill="#1976d2" points="2018,-433 2018,-467 2038,-467 2038,-433 2018,-433" stroke="transparent"></polygon>
+<polyline fill="none" points="2018,-433 2038,-433 " stroke="black"></polyline>
+</g>
+<!-- IfcMaterial_0&#45;&gt;IfcLabel_1 -->
+<g class="edge" id="edge7">
+<title>IfcMaterial_0:Name1-&gt;IfcLabel_1:IfcLabel0</title>
+<path d="M1702,-450C1702,-450 1738.56,-450 1756.84,-450" fill="none" stroke="black"></path>
+<polygon fill="black" points="1757,-453.5 1767,-450 1757,-446.5 1757,-453.5" stroke="black"></polygon>
+</g>
+</g>
+</svg></div><figcaption>Figure 4.1.2.7.2.A<a class="link" href="#Figure-4.1.2.7.2.A"><i data-feather="link"></i></a></figcaption></figure>
+</div>
+<div class="col-md-2 rightpanel">
+<div class="card fluid shadowed">
+<p>
+<button class="button primary" data-tf-iframe-props="title=Feedback on IFC 4.4" data-tf-opacity="100" data-tf-popup="PZ1VdVG9" data-tf-size="70">Provide feedback on IFC 4.4</button>
+</p>
+<p>
+<small>
+<span id="contributors">3 contributor(s):
+<img alt="bSI-Bot" class="contributor-icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj4KICA8Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxNiIgZmlsbD0iIzljYTNhZiIvPgogIDx0ZXh0IHg9IjE2IiB5PSIxNiIKICAgICAgICB0ZXh0LWFuY2hvcj0ibWlkZGxlIgogICAgICAgIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIgogICAgICAgIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIgogICAgICAgIGZvbnQtc2l6ZT0iMTEiCiAgICAgICAgZm9udC13ZWlnaHQ9IjYwMCIKICAgICAgICBmaWxsPSJ3aGl0ZSI+QkI8L3RleHQ+Cjwvc3ZnPg==" title="bSI-Bot"/><img alt="Ghesselink (publish workflow)" class="contributor-icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj4KICA8Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxNiIgZmlsbD0iIzljYTNhZiIvPgogIDx0ZXh0IHg9IjE2IiB5PSIxNiIKICAgICAgICB0ZXh0LWFuY2hvcj0ibWlkZGxlIgogICAgICAgIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIgogICAgICAgIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIgogICAgICAgIGZvbnQtc2l6ZT0iMTEiCiAgICAgICAgZm9udC13ZWlnaHQ9IjYwMCIKICAgICAgICBmaWxsPSJ3aGl0ZSI+R1c8L3RleHQ+Cjwvc3ZnPg==" title="Ghesselink (publish workflow)"/><img alt="Dion Moult" class="contributor-icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj4KICA8Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxNiIgZmlsbD0iIzljYTNhZiIvPgogIDx0ZXh0IHg9IjE2IiB5PSIxNiIKICAgICAgICB0ZXh0LWFuY2hvcj0ibWlkZGxlIgogICAgICAgIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIgogICAgICAgIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIgogICAgICAgIGZvbnQtc2l6ZT0iMTEiCiAgICAgICAgZm9udC13ZWlnaHQ9IjYwMCIKICAgICAgICBmaWxsPSJ3aGl0ZSI+RE08L3RleHQ+Cjwvc3ZnPg==" title="Dion Moult"/> </span><br/>
+<span id="last-change">Last change: <em>Merge pull request #1252 from buildingSMART/tc03
+
+[TC03] Material Layer Set</em> by Ghesselink (publish workflow) on 2026-11-29T23:36:09Z</span>
+</small>
+</p>
+<p>
+<small>
+                            This is a preview version of the IFC specification where open 'Pull Requests' are being integrated into a temporary version. Therefore, the direct edit button that you might have seen on other editions is not available, but we invite you to provide feedback using the button above.
+                        </small>
+</p>
+</div>
+<div class="card fluid shadowed hidden" id="section-navigation">
+<p>
+</p><center><small>Jump to section</small></center>
+<ol class="referenced-list small"></ol>
+</div>
+</div>
+</div>
+<div class="row">
+<footer>
+<p>
+<a href="http://creativecommons.org/licenses/by-nd/4.0/" rel="license"><img alt="Creative Commons License" src="../../../../assets/lib/img/cc-by-nd-4.0-88x31.png" style="border-width:0"/></a>
+<small>
+                        Copyright © 1996-2025 buildingSMART International Limited. Some rights reserved. Any technical documentation made available by buildingSMART International Limited is the copyrighted work of buildingSMART International Limited and is owned by buildingSMART International Limited. The Industry Foundation Classes are published under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Read the <a href="https://creativecommons.org/licenses/by-nd/4.0/legalcode">full license text here</a>. For more information please refer to our <a href="https://app.box.com/s/rg081ahyq1euw8uw6efql6m2fcofm558">IP Policy.</a>
+</small>
+</p>
+<a class="button" id="back-to-top"><i data-feather="arrow-up-circle"></i></a>
+</footer>
+</div>
+</div>
+<script>
+        window.appconfig = {
+            'path': 'docs/templates/Object Association/Material Association/Material Layer Set/README.md',
+            'base': '',
+            'repo': 'buildingSMART/IFC4.x-development',
+            'resourceApi': null,
+        };
+    </script>
+<script>
+        window.MathJax = {
+            loader: {
+                load: ['output/svg']
+            },
+            startup: {
+                output: 'svg',
+            },
+        };
+    </script>
+<script src="../../../../assets/lib/feather-icons/feather.min.js"></script>
+<script src="//embed.typeform.com/next/embed.js"></script> <script async="" id="MathJax-script" src="../../../../assets/lib/mathjax/tex-mml-svg.js"></script>
+<script src="../../../../assets/js/app.js" type="text/javascript"></script>
+</body>
+</html>

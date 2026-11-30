@@ -1,0 +1,681 @@
+<html lang="en">
+<head>
+<link href="../../../../../../../assets/css/mini-default.css" rel="stylesheet"/>
+<link href="../../../../../../../assets/css/style.css" rel="stylesheet"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta charset="utf-8"/>
+<title>4.2.2.3.3.2.1 Triangulated Geometry With Textures - IFC 4.4.0.0 Documentation</title>
+<link href="../../../../../../../assets/img/favicon.ico" rel="icon" type="image/x-icon"/>
+<link href="../../../../../../.." id="site-root"/>
+<script>window.is_iso = false;</script>
+</head>
+<body class="">
+<div class="container">
+<div class="row">
+<header>
+<div><img src="../../../../../../../assets/img/buildingSMART_RGB_IFC4_4_v4_transparent.png"/></div>
+<p class="header-title">IFC 4.4.0.0 build 20261129 (IFC4X4_PREVIEW_20261129)
+                            <small style="background-color: #fbb4ae;">⚠ Preview version - backwards incompatible changes are likely</small>
+</p>
+<button aria-controls="header-menu" aria-expanded="false" aria-label="Toggle header menu" class="header-menu-toggle" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') !== 'true')" type="button">☰</button>
+<ul id="header-menu">
+<li>
+<select id="language-selector" onchange="setLanguagePreference(this.value)" style="border: none; background: none; color: inherit;">
+<option selected="" value="english-default">
+                                🌐 English (default)
+                        </option>
+<option value="arabic">
+                        🇸🇦 Arabic
+                        </option>
+<option value="chinese-simplified">
+                        🇨🇳 Chinese Simplified
+                        </option>
+<option value="croatian">
+                        🇭🇷 Croatian
+                        </option>
+<option value="czech">
+                        🇨🇿 Czech
+                        </option>
+<option value="danish">
+                        🇩🇰 Danish
+                        </option>
+<option value="dutch">
+                        🇳🇱 Dutch
+                        </option>
+<option value="finnish">
+                        🇫🇮 Finnish
+                        </option>
+<option value="french">
+                        🇫🇷 French
+                        </option>
+<option value="german">
+                        🇩🇪 German
+                        </option>
+<option value="greek">
+                        🇬🇷 Greek
+                        </option>
+<option value="hindi">
+                        🇮🇳 Hindi
+                        </option>
+<option value="icelandic">
+                        🇮🇸 Icelandic
+                        </option>
+<option value="italian">
+                        🇮🇹 Italian
+                        </option>
+<option value="japanese">
+                        🇯🇵 Japanese
+                        </option>
+<option value="korean">
+                        🇰🇷 Korean
+                        </option>
+<option value="lithuanian">
+                        🇱🇹 Lithuanian
+                        </option>
+<option value="norwegian">
+                        🇳🇴 Norwegian
+                        </option>
+<option value="polish">
+                        🇵🇱 Polish
+                        </option>
+<option value="portuguese">
+                        🇵🇹 Portuguese
+                        </option>
+<option value="portuguese-brazilian">
+                        🇧🇷 Portuguese, Brazilian
+                        </option>
+<option value="romanian">
+                        🇷🇴 Romanian
+                        </option>
+<option value="serbian">
+                        🇷🇸 Serbian
+                        </option>
+<option value="slovenian">
+                        🇸🇮 Slovenian
+                        </option>
+<option value="spanish">
+                        🇪🇸 Spanish
+                        </option>
+<option value="swedish">
+                        🇸🇪 Swedish
+                        </option>
+<option value="turkish">
+                        🇹🇷 Turkish
+                        </option>
+</select>
+</li>
+<li>
+<a href="https://github.com/buildingSMART/IFC4.x-development/issues/">
+<i data-feather="message-circle"></i>
+                                Help suggest improvements
+                            </a>
+</li>
+<li>
+<a href="https://forums.buildingsmart.org/">
+<i data-feather="help-circle"></i>
+                            Get user or developer support
+                        </a>
+</li>
+<!--
+                    <li>
+                        <a href="#todo">
+                            <i data-feather="code"></i>
+                            Get started with software development
+                        </a>
+                    </li>
+                    -->
+</ul>
+</header>
+</div>
+<div class="row">
+<div class="col-md-2">
+<form action="../../../../../../../search.html" class="search" method="get" style="padding:0px;">
+<div class="row">
+<div class="col-md-8">
+<input class="search-input" name="query" placeholder="Search" type="text" value=""/>
+</div>
+<div class="col-md-4">
+<button class="primary" type="submit" value="Search">
+<span class="icon-search inverse"></span>
+</button>
+</div>
+</div>
+</form>
+<nav>
+<div>
+<a href="../../../../../../..">
+                             Cover
+                        </a>
+<a href="../../../../../../../toc.html">
+                             Contents
+                        </a>
+<a href="../../../../../../../content/foreword.html">
+                             Foreword
+                        </a>
+<a href="../../../../../../../content/introduction.html">
+                             Introduction
+                        </a>
+</div>
+<div>
+<a href="../../../../../../../content/scope.html">
+                            1 Scope
+                        </a>
+<a href="../../../../../../../content/normative_references.html">
+                            2 Normative references
+                        </a>
+<a href="../../../../../../../content/terms_and_definitions.html">
+                            3 Terms, definitions, and abbreviated terms
+                        </a>
+<a class="current" href="../../../../../../content.html">
+                            4 Fundamental concepts and assumptions
+                        </a>
+<a href="../../../../../../../chapter-5.html">
+                            5 Core data schemas
+                        </a>
+<a href="../../../../../../../chapter-6.html">
+                            6 Shared element data schemas
+                        </a>
+<a href="../../../../../../../chapter-7.html">
+                            7 Domain specific data schemas
+                        </a>
+<a href="../../../../../../../chapter-8.html">
+                            8 Resource definition data schemas
+                        </a>
+</div>
+<div>
+<a href="../../../../../../../annex-a.html">
+                            A Computer interpretable listings
+                        </a>
+<a href="../../../../../../../annex-b.html">
+                            B Alphabetical listings
+                        </a>
+<a href="../../../../../../../annex-c.html">
+                            C Inheritance listings
+                        </a>
+<a href="../../../../../../../annex-d.html">
+                            D Diagrams
+                        </a>
+<a href="../../../../../../../annex-e.html">
+                            E Examples
+                        </a>
+<a href="../../../../../../../annex-f.html">
+                            F Change logs
+                        </a>
+</div>
+<div>
+<a href="../../../../../../../content/bibliography.html">
+                             Bibliography
+                        </a>
+<a href="../../../../../../../indices.html">
+                             Index
+                        </a>
+</div>
+</nav>
+</div>
+<div class="col-md-8" id="main-content">
+<h1>4.2.2.3.3.2.1 Triangulated Geometry With Textures</h1>
+<p class="search-skip">
+    The following diagram shows the generic classes and relationships used when applying this concept.
+</p>
+<figure><a class="anchor" id="Figure-4.2.2.3.3.2.1.A"></a><div class="concept-diagram-canvas" data-diagram="concept">
+
+<svg height="528px" viewbox="0.00 0.00 1403.00 704.00" width="1050px" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" id="graph0" transform="scale(1 1) rotate(0) translate(4 700)">
+<title>%3</title>
+<polygon fill="transparent" points="-4,4 -4,-700 1399,-700 1399,4 -4,4" stroke="transparent"></polygon>
+<!-- IfcTriangulatedFaceSet -->
+<g class="node" id="node1">
+<title>IfcTriangulatedFaceSet</title>
+<g id="a_node1_0"><a xlink:href="../../../../../../../lexical/IfcTriangulatedFaceSet.html" xlink:title="IfcTriangulatedFaceSet">
+<polygon fill="#1976d2" points="8,-333 8,-367 258,-367 258,-333 8,-333" stroke="transparent"></polygon>
+<polyline fill="none" points="8,-333 258,-333 " stroke="black"></polyline>
+<text fill="white" font-family="Arial" font-size="20.00" font-weight="bold" text-anchor="start" x="14" y="-346">IfcTriangulatedFaceSet</text>
+</a>
+</g>
+<polygon fill="#1976d2" points="258,-333 258,-367 302,-367 302,-333 258,-333" stroke="transparent"></polygon>
+<polyline fill="none" points="258,-333 302,-333 " stroke="black"></polyline>
+<polygon fill="white" points="8,-303 8,-333 258,-333 258,-303 8,-303" stroke="transparent"></polygon>
+<polyline fill="none" points="8,-303 258,-303 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="14" y="-314.2">      LayerAssignment</text>
+<polygon fill="white" points="258,-303 258,-333 302,-333 302,-303 258,-303" stroke="transparent"></polygon>
+<polyline fill="none" points="258,-303 302,-303 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="264" y="-314.2">[0:1]</text>
+<polygon fill="white" points="8,-273 8,-303 258,-303 258,-273 8,-273" stroke="transparent"></polygon>
+<polyline fill="none" points="8,-273 258,-273 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="14" y="-284.2">      StyledByItem</text>
+<polygon fill="white" points="258,-273 258,-303 302,-303 302,-273 258,-273" stroke="transparent"></polygon>
+<polyline fill="none" points="258,-273 302,-273 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="264" y="-284.2">[0:1]</text>
+<polygon fill="#dddddd" points="8,-243 8,-273 258,-273 258,-243 8,-243" stroke="transparent"></polygon>
+<polyline fill="none" points="8,-243 258,-243 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="14" y="-254.2">      HasColours</text>
+<polygon fill="#dddddd" points="258,-243 258,-273 302,-273 302,-243 258,-243" stroke="transparent"></polygon>
+<polyline fill="none" points="258,-243 302,-243 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="264" y="-254.2">[0:1]</text>
+<polygon fill="#dddddd" points="8,-213 8,-243 258,-243 258,-213 8,-213" stroke="transparent"></polygon>
+<polyline fill="none" points="8,-213 258,-213 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="14" y="-224.2">1. Coordinates</text>
+<polygon fill="#dddddd" points="258,-213 258,-243 302,-243 302,-213 258,-213" stroke="transparent"></polygon>
+<polyline fill="none" points="258,-213 302,-213 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="264" y="-224.2">[1:1]</text>
+<polygon fill="#dddddd" points="8,-183 8,-213 258,-213 258,-183 8,-183" stroke="transparent"></polygon>
+<polyline fill="none" points="8,-183 258,-183 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="14" y="-194.2">      HasTextures</text>
+<polygon fill="#dddddd" points="258,-183 258,-213 302,-213 302,-183 258,-183" stroke="transparent"></polygon>
+<polyline fill="none" points="258,-183 302,-183 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="264" y="-194.2">[0:?]</text>
+<polygon fill="#dddddd" points="8,-153 8,-183 258,-183 258,-153 8,-153" stroke="transparent"></polygon>
+<polyline fill="none" points="8,-153 258,-153 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="14" y="-164.2">2. Normals</text>
+<polygon fill="#dddddd" points="258,-153 258,-183 302,-183 302,-153 258,-153" stroke="transparent"></polygon>
+<polyline fill="none" points="258,-153 302,-153 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="264" y="-164.2">[1:?]</text>
+<polygon fill="#dddddd" points="8,-123 8,-153 258,-153 258,-123 8,-123" stroke="transparent"></polygon>
+<polyline fill="none" points="8,-123 258,-123 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="14" y="-134.2">3. Closed</text>
+<polygon fill="#dddddd" points="258,-123 258,-153 302,-153 302,-123 258,-123" stroke="transparent"></polygon>
+<polyline fill="none" points="258,-123 302,-123 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="264" y="-134.2">[0:1]</text>
+<polygon fill="#dddddd" points="8,-93 8,-123 258,-123 258,-93 8,-93" stroke="transparent"></polygon>
+<polyline fill="none" points="8,-93 258,-93 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="14" y="-104.2">4. CoordIndex</text>
+<polygon fill="#dddddd" points="258,-93 258,-123 302,-123 302,-93 258,-93" stroke="transparent"></polygon>
+<polyline fill="none" points="258,-93 302,-93 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="264" y="-104.2">[1:?]</text>
+<polygon fill="#dddddd" points="8,-63 8,-93 258,-93 258,-63 8,-63" stroke="transparent"></polygon>
+<polyline fill="none" points="8,-63 258,-63 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="14" y="-74.2">5. PnIndex</text>
+<polygon fill="#dddddd" points="258,-63 258,-93 302,-93 302,-63 258,-63" stroke="transparent"></polygon>
+<polyline fill="none" points="258,-63 302,-63 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="264" y="-74.2">[1:?]</text>
+</g>
+<!-- IfcCartesianPointList3D -->
+<g class="node" id="node2">
+<title>IfcCartesianPointList3D</title>
+<g id="a_node2_1"><a xlink:href="../../../../../../../lexical/IfcCartesianPointList3D.html" xlink:title="IfcCartesianPointList3D">
+<polygon fill="#1976d2" points="377.5,-489 377.5,-523 627.5,-523 627.5,-489 377.5,-489" stroke="transparent"></polygon>
+<polyline fill="none" points="377.5,-489 627.5,-489 " stroke="black"></polyline>
+<text fill="white" font-family="Arial" font-size="20.00" font-weight="bold" text-anchor="start" x="383.5" y="-502">IfcCartesianPointList3D</text>
+</a>
+</g>
+<polygon fill="#1976d2" points="627.5,-489 627.5,-523 671.5,-523 671.5,-489 627.5,-489" stroke="transparent"></polygon>
+<polyline fill="none" points="627.5,-489 671.5,-489 " stroke="black"></polyline>
+<polygon fill="white" points="377.5,-459 377.5,-489 627.5,-489 627.5,-459 377.5,-459" stroke="transparent"></polygon>
+<polyline fill="none" points="377.5,-459 627.5,-459 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="383.5" y="-470.2">      LayerAssignment</text>
+<polygon fill="white" points="627.5,-459 627.5,-489 671.5,-489 671.5,-459 627.5,-459" stroke="transparent"></polygon>
+<polyline fill="none" points="627.5,-459 671.5,-459 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="633.5" y="-470.2">[0:1]</text>
+<polygon fill="white" points="377.5,-429 377.5,-459 627.5,-459 627.5,-429 377.5,-429" stroke="transparent"></polygon>
+<polyline fill="none" points="377.5,-429 627.5,-429 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="383.5" y="-440.2">      StyledByItem</text>
+<polygon fill="white" points="627.5,-429 627.5,-459 671.5,-459 671.5,-429 627.5,-429" stroke="transparent"></polygon>
+<polyline fill="none" points="627.5,-429 671.5,-429 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="633.5" y="-440.2">[0:1]</text>
+<polygon fill="#dddddd" points="377.5,-399 377.5,-429 627.5,-429 627.5,-399 377.5,-399" stroke="transparent"></polygon>
+<polyline fill="none" points="377.5,-399 627.5,-399 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="383.5" y="-410.2">1. CoordList</text>
+<polygon fill="#dddddd" points="627.5,-399 627.5,-429 671.5,-429 671.5,-399 627.5,-399" stroke="transparent"></polygon>
+<polyline fill="none" points="627.5,-399 671.5,-399 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="633.5" y="-410.2">[1:?]</text>
+<polygon fill="white" points="377.5,-369 377.5,-399 627.5,-399 627.5,-369 377.5,-369" stroke="transparent"></polygon>
+<polyline fill="none" points="377.5,-369 627.5,-369 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="383.5" y="-380.2">2. TagList</text>
+<polygon fill="white" points="627.5,-369 627.5,-399 671.5,-399 671.5,-369 627.5,-369" stroke="transparent"></polygon>
+<polyline fill="none" points="627.5,-369 671.5,-369 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="633.5" y="-380.2">[1:?]</text>
+</g>
+<!-- IfcTriangulatedFaceSet&#45;&gt;IfcCartesianPointList3D -->
+<g class="edge" id="edge1">
+<title>IfcTriangulatedFaceSet:Coordinates1-&gt;IfcCartesianPointList3D:IfcCartesianPointList3D0</title>
+<path d="M303,-228C303,-228 360.79,-446.58 373.88,-496.11" fill="none" stroke="black"></path>
+<polygon fill="black" points="370.56,-497.23 376.5,-506 377.33,-495.44 370.56,-497.23" stroke="black"></polygon>
+</g>
+<!-- IfcParameterValue -->
+<g class="node" id="node3">
+<title>IfcParameterValue</title>
+<g id="a_node3_2"><a xlink:href="../../../../../../../lexical/IfcParameterValue.html" xlink:title="IfcParameterValue">
+<polygon fill="#1976d2" points="389.5,-151 389.5,-185 639.5,-185 639.5,-151 389.5,-151" stroke="transparent"></polygon>
+<polyline fill="none" points="389.5,-151 639.5,-151 " stroke="black"></polyline>
+<text fill="white" font-family="Arial" font-size="20.00" font-weight="bold" text-anchor="start" x="395.5" y="-164">IfcParameterValue</text>
+</a>
+</g>
+<polygon fill="#1976d2" points="639.5,-151 639.5,-185 659.5,-185 659.5,-151 639.5,-151" stroke="transparent"></polygon>
+<polyline fill="none" points="639.5,-151 659.5,-151 " stroke="black"></polyline>
+</g>
+<!-- IfcTriangulatedFaceSet&#45;&gt;IfcParameterValue -->
+<g class="edge" id="edge2">
+<title>IfcTriangulatedFaceSet:Normals1-&gt;IfcParameterValue:IfcParameterValue0</title>
+<path d="M303,-168C303,-168 355.71,-168 378.36,-168" fill="none" stroke="black"></path>
+<polygon fill="black" points="378.5,-171.5 388.5,-168 378.5,-164.5 378.5,-171.5" stroke="black"></polygon>
+</g>
+<!-- IfcBoolean -->
+<g class="node" id="node4">
+<title>IfcBoolean</title>
+<g id="a_node4_3"><a xlink:href="../../../../../../../lexical/IfcBoolean.html" xlink:title="IfcBoolean">
+<polygon fill="#1976d2" points="389.5,-102 389.5,-136 639.5,-136 639.5,-102 389.5,-102" stroke="transparent"></polygon>
+<polyline fill="none" points="389.5,-102 639.5,-102 " stroke="black"></polyline>
+<text fill="white" font-family="Arial" font-size="20.00" font-weight="bold" text-anchor="start" x="395.5" y="-115">IfcBoolean</text>
+</a>
+</g>
+<polygon fill="#1976d2" points="639.5,-102 639.5,-136 659.5,-136 659.5,-102 639.5,-102" stroke="transparent"></polygon>
+<polyline fill="none" points="639.5,-102 659.5,-102 " stroke="black"></polyline>
+</g>
+<!-- IfcTriangulatedFaceSet&#45;&gt;IfcBoolean -->
+<g class="edge" id="edge3">
+<title>IfcTriangulatedFaceSet:Closed1-&gt;IfcBoolean:IfcBoolean0</title>
+<path d="M303,-138C303,-138 356.23,-126.17 378.69,-121.18" fill="none" stroke="black"></path>
+<polygon fill="black" points="379.5,-124.59 388.5,-119 377.98,-117.75 379.5,-124.59" stroke="black"></polygon>
+</g>
+<!-- IfcPositiveInteger_0 -->
+<g class="node" id="node5">
+<title>IfcPositiveInteger_0</title>
+<g id="a_node5_4"><a xlink:href="../../../../../../../lexical/IfcPositiveInteger.html" xlink:title="IfcPositiveInteger">
+<polygon fill="#1976d2" points="389.5,-53 389.5,-87 639.5,-87 639.5,-53 389.5,-53" stroke="transparent"></polygon>
+<polyline fill="none" points="389.5,-53 639.5,-53 " stroke="black"></polyline>
+<text fill="white" font-family="Arial" font-size="20.00" font-weight="bold" text-anchor="start" x="395.5" y="-66">IfcPositiveInteger</text>
+</a>
+</g>
+<polygon fill="#1976d2" points="639.5,-53 639.5,-87 659.5,-87 659.5,-53 639.5,-53" stroke="transparent"></polygon>
+<polyline fill="none" points="639.5,-53 659.5,-53 " stroke="black"></polyline>
+</g>
+<!-- IfcTriangulatedFaceSet&#45;&gt;IfcPositiveInteger_0 -->
+<g class="edge" id="edge4">
+<title>IfcTriangulatedFaceSet:CoordIndex1-&gt;IfcPositiveInteger_0:IfcPositiveInteger0</title>
+<path d="M303,-108C303,-108 357.29,-83.87 379.35,-74.07" fill="none" stroke="black"></path>
+<polygon fill="black" points="380.78,-77.26 388.5,-70 377.94,-70.86 380.78,-77.26" stroke="black"></polygon>
+</g>
+<!-- IfcIndexedColourMap -->
+<g class="node" id="node6">
+<title>IfcIndexedColourMap</title>
+<g id="a_node6_5"><a xlink:href="../../../../../../../lexical/IfcIndexedColourMap.html" xlink:title="IfcIndexedColourMap">
+<polygon fill="#1976d2" points="377.5,-658 377.5,-692 627.5,-692 627.5,-658 377.5,-658" stroke="transparent"></polygon>
+<polyline fill="none" points="377.5,-658 627.5,-658 " stroke="black"></polyline>
+<text fill="white" font-family="Arial" font-size="20.00" font-weight="bold" text-anchor="start" x="383.5" y="-671">IfcIndexedColourMap</text>
+</a>
+</g>
+<polygon fill="#1976d2" points="627.5,-658 627.5,-692 671.5,-692 671.5,-658 627.5,-658" stroke="transparent"></polygon>
+<polyline fill="none" points="627.5,-658 671.5,-658 " stroke="black"></polyline>
+<polygon fill="#dddddd" points="377.5,-628 377.5,-658 627.5,-658 627.5,-628 377.5,-628" stroke="transparent"></polygon>
+<polyline fill="none" points="377.5,-628 627.5,-628 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="383.5" y="-639.2">1. MappedTo</text>
+<polygon fill="#dddddd" points="627.5,-628 627.5,-658 671.5,-658 671.5,-628 627.5,-628" stroke="transparent"></polygon>
+<polyline fill="none" points="627.5,-628 671.5,-628 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="633.5" y="-639.2">[1:1]</text>
+<polygon fill="#dddddd" points="377.5,-598 377.5,-628 627.5,-628 627.5,-598 377.5,-598" stroke="transparent"></polygon>
+<polyline fill="none" points="377.5,-598 627.5,-598 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="383.5" y="-609.2">2. Opacity</text>
+<polygon fill="#dddddd" points="627.5,-598 627.5,-628 671.5,-628 671.5,-598 627.5,-598" stroke="transparent"></polygon>
+<polyline fill="none" points="627.5,-598 671.5,-598 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="633.5" y="-609.2">[0:1]</text>
+<polygon fill="#dddddd" points="377.5,-568 377.5,-598 627.5,-598 627.5,-568 377.5,-568" stroke="transparent"></polygon>
+<polyline fill="none" points="377.5,-568 627.5,-568 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="383.5" y="-579.2">3. Colours</text>
+<polygon fill="#dddddd" points="627.5,-568 627.5,-598 671.5,-598 671.5,-568 627.5,-568" stroke="transparent"></polygon>
+<polyline fill="none" points="627.5,-568 671.5,-568 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="633.5" y="-579.2">[1:1]</text>
+<polygon fill="#dddddd" points="377.5,-538 377.5,-568 627.5,-568 627.5,-538 377.5,-538" stroke="transparent"></polygon>
+<polyline fill="none" points="377.5,-538 627.5,-538 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="383.5" y="-549.2">4. ColourIndex</text>
+<polygon fill="#dddddd" points="627.5,-538 627.5,-568 671.5,-568 671.5,-538 627.5,-538" stroke="transparent"></polygon>
+<polyline fill="none" points="627.5,-538 671.5,-538 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="633.5" y="-549.2">[1:?]</text>
+</g>
+<!-- IfcTriangulatedFaceSet&#45;&gt;IfcIndexedColourMap -->
+<g class="edge" id="edge5">
+<title>IfcTriangulatedFaceSet:HasColours1-&gt;IfcIndexedColourMap:MappedTo0</title>
+<path d="M304.58,-268C312.34,-317.08 346,-530 346,-530 346,-530 376.5,-643 376.5,-643" fill="none" stroke="black"></path>
+<polygon fill="black" points="308.02,-267.33 303,-258 301.1,-268.42 308.02,-267.33" stroke="black"></polygon>
+</g>
+<!-- IfcIndexedTriangleTextureMap -->
+<g class="node" id="node7">
+<title>IfcIndexedTriangleTextureMap</title>
+<g id="a_node7_6"><a xlink:href="../../../../../../../lexical/IfcIndexedTriangleTextureMap.html" xlink:title="IfcIndexedTriangleTextureMap">
+<polygon fill="#1976d2" points="354.5,-320 354.5,-354 651.5,-354 651.5,-320 354.5,-320" stroke="transparent"></polygon>
+<polyline fill="none" points="354.5,-320 651.5,-320 " stroke="black"></polyline>
+<text fill="white" font-family="Arial" font-size="20.00" font-weight="bold" text-anchor="start" x="360.5" y="-333">IfcIndexedTriangleTextureMap</text>
+</a>
+</g>
+<polygon fill="#1976d2" points="651.5,-320 651.5,-354 695.5,-354 695.5,-320 651.5,-320" stroke="transparent"></polygon>
+<polyline fill="none" points="651.5,-320 695.5,-320 " stroke="black"></polyline>
+<polygon fill="white" points="354.5,-290 354.5,-320 651.5,-320 651.5,-290 354.5,-290" stroke="transparent"></polygon>
+<polyline fill="none" points="354.5,-290 651.5,-290 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="360.5" y="-301.2">1. Maps</text>
+<polygon fill="white" points="651.5,-290 651.5,-320 695.5,-320 695.5,-290 651.5,-290" stroke="transparent"></polygon>
+<polyline fill="none" points="651.5,-290 695.5,-290 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="657.5" y="-301.2">[1:?]</text>
+<polygon fill="#dddddd" points="354.5,-260 354.5,-290 651.5,-290 651.5,-260 354.5,-260" stroke="transparent"></polygon>
+<polyline fill="none" points="354.5,-260 651.5,-260 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="360.5" y="-271.2">2. MappedTo</text>
+<polygon fill="#dddddd" points="651.5,-260 651.5,-290 695.5,-290 695.5,-260 651.5,-260" stroke="transparent"></polygon>
+<polyline fill="none" points="651.5,-260 695.5,-260 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="657.5" y="-271.2">[1:1]</text>
+<polygon fill="white" points="354.5,-230 354.5,-260 651.5,-260 651.5,-230 354.5,-230" stroke="transparent"></polygon>
+<polyline fill="none" points="354.5,-230 651.5,-230 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="360.5" y="-241.2">3. TexCoords</text>
+<polygon fill="white" points="651.5,-230 651.5,-260 695.5,-260 695.5,-230 651.5,-230" stroke="transparent"></polygon>
+<polyline fill="none" points="651.5,-230 695.5,-230 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="657.5" y="-241.2">[1:1]</text>
+<polygon fill="white" points="354.5,-200 354.5,-230 651.5,-230 651.5,-200 354.5,-200" stroke="transparent"></polygon>
+<polyline fill="none" points="354.5,-200 651.5,-200 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="360.5" y="-211.2">4. TexCoordIndex</text>
+<polygon fill="white" points="651.5,-200 651.5,-230 695.5,-230 695.5,-200 651.5,-200" stroke="transparent"></polygon>
+<polyline fill="none" points="651.5,-200 695.5,-200 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="657.5" y="-211.2">[1:?]</text>
+</g>
+<!-- IfcTriangulatedFaceSet&#45;&gt;IfcIndexedTriangleTextureMap -->
+<g class="edge" id="edge6">
+<title>IfcTriangulatedFaceSet:HasTextures1-&gt;IfcIndexedTriangleTextureMap:MappedTo0</title>
+<path d="M308.6,-206.53C321.75,-226.58 353.5,-275 353.5,-275" fill="none" stroke="black"></path>
+<polygon fill="black" points="311.41,-204.44 303,-198 305.56,-208.28 311.41,-204.44" stroke="black"></polygon>
+</g>
+<!-- IfcPositiveInteger_2 -->
+<g class="node" id="node8">
+<title>IfcPositiveInteger_2</title>
+<g id="a_node8_7"><a xlink:href="../../../../../../../lexical/IfcPositiveInteger.html" xlink:title="IfcPositiveInteger">
+<polygon fill="#1976d2" points="389.5,-4 389.5,-38 639.5,-38 639.5,-4 389.5,-4" stroke="transparent"></polygon>
+<polyline fill="none" points="389.5,-4 639.5,-4 " stroke="black"></polyline>
+<text fill="white" font-family="Arial" font-size="20.00" font-weight="bold" text-anchor="start" x="395.5" y="-17">IfcPositiveInteger</text>
+</a>
+</g>
+<polygon fill="#1976d2" points="639.5,-4 639.5,-38 659.5,-38 659.5,-4 639.5,-4" stroke="transparent"></polygon>
+<polyline fill="none" points="639.5,-4 659.5,-4 " stroke="black"></polyline>
+</g>
+<!-- IfcTriangulatedFaceSet&#45;&gt;IfcPositiveInteger_2 -->
+<g class="edge" id="edge7">
+<title>IfcTriangulatedFaceSet:PnIndex1-&gt;IfcPositiveInteger_2:IfcPositiveInteger0</title>
+<path d="M303,-78C303,-78 346,-46 346,-46 346,-46 367.01,-33.64 379.49,-26.3" fill="none" stroke="black"></path>
+<polygon fill="black" points="381.66,-29.09 388.5,-21 378.11,-23.05 381.66,-29.09" stroke="black"></polygon>
+</g>
+<!-- IfcLengthMeasure -->
+<g class="node" id="node9">
+<title>IfcLengthMeasure</title>
+<g id="a_node9_8"><a xlink:href="../../../../../../../lexical/IfcLengthMeasure.html" xlink:title="IfcLengthMeasure">
+<polygon fill="#1976d2" points="759,-397 759,-431 1009,-431 1009,-397 759,-397" stroke="transparent"></polygon>
+<polyline fill="none" points="759,-397 1009,-397 " stroke="black"></polyline>
+<text fill="white" font-family="Arial" font-size="20.00" font-weight="bold" text-anchor="start" x="765" y="-410">IfcLengthMeasure</text>
+</a>
+</g>
+<polygon fill="#1976d2" points="1009,-397 1009,-431 1029,-431 1029,-397 1009,-397" stroke="transparent"></polygon>
+<polyline fill="none" points="1009,-397 1029,-397 " stroke="black"></polyline>
+</g>
+<!-- IfcCartesianPointList3D&#45;&gt;IfcLengthMeasure -->
+<g class="edge" id="edge8">
+<title>IfcCartesianPointList3D:CoordList1-&gt;IfcLengthMeasure:IfcLengthMeasure0</title>
+<path d="M672.5,-414C672.5,-414 725.21,-414 747.86,-414" fill="none" stroke="black"></path>
+<polygon fill="black" points="748,-417.5 758,-414 748,-410.5 748,-417.5" stroke="black"></polygon>
+</g>
+<!-- IfcColourRgbList -->
+<g class="node" id="node10">
+<title>IfcColourRgbList</title>
+<g id="a_node10_9"><a xlink:href="../../../../../../../lexical/IfcColourRgbList.html" xlink:title="IfcColourRgbList">
+<polygon fill="#1976d2" points="747,-556 747,-590 997,-590 997,-556 747,-556" stroke="transparent"></polygon>
+<polyline fill="none" points="747,-556 997,-556 " stroke="black"></polyline>
+<text fill="white" font-family="Arial" font-size="20.00" font-weight="bold" text-anchor="start" x="753" y="-569">IfcColourRgbList</text>
+</a>
+</g>
+<polygon fill="#1976d2" points="997,-556 997,-590 1041,-590 1041,-556 997,-556" stroke="transparent"></polygon>
+<polyline fill="none" points="997,-556 1041,-556 " stroke="black"></polyline>
+<polygon fill="#dddddd" points="747,-526 747,-556 997,-556 997,-526 747,-526" stroke="transparent"></polygon>
+<polyline fill="none" points="747,-526 997,-526 " stroke="black"></polyline>
+<text fill="#333333" font-family="Arial" font-size="16.00" text-anchor="start" x="753" y="-537.2">1. ColourList</text>
+<polygon fill="#dddddd" points="997,-526 997,-556 1041,-556 1041,-526 997,-526" stroke="transparent"></polygon>
+<polyline fill="none" points="997,-526 1041,-526 " stroke="black"></polyline>
+<text font-family="Arial" font-size="16.00" text-anchor="start" x="1003" y="-537.2">[1:?]</text>
+</g>
+<!-- IfcIndexedColourMap&#45;&gt;IfcColourRgbList -->
+<g class="edge" id="edge9">
+<title>IfcIndexedColourMap:Colours1-&gt;IfcColourRgbList:IfcColourRgbList0</title>
+<path d="M672.5,-583C672.5,-583 716.03,-577.08 736.09,-574.35" fill="none" stroke="black"></path>
+<polygon fill="black" points="736.56,-577.82 746,-573 735.62,-570.88 736.56,-577.82" stroke="black"></polygon>
+</g>
+<!-- IfcPositiveInteger_1 -->
+<g class="node" id="node11">
+<title>IfcPositiveInteger_1</title>
+<g id="a_node11_10"><a xlink:href="../../../../../../../lexical/IfcPositiveInteger.html" xlink:title="IfcPositiveInteger">
+<polygon fill="#1976d2" points="759,-477 759,-511 1009,-511 1009,-477 759,-477" stroke="transparent"></polygon>
+<polyline fill="none" points="759,-477 1009,-477 " stroke="black"></polyline>
+<text fill="white" font-family="Arial" font-size="20.00" font-weight="bold" text-anchor="start" x="765" y="-490">IfcPositiveInteger</text>
+</a>
+</g>
+<polygon fill="#1976d2" points="1009,-477 1009,-511 1029,-511 1029,-477 1009,-477" stroke="transparent"></polygon>
+<polyline fill="none" points="1009,-477 1029,-477 " stroke="black"></polyline>
+</g>
+<!-- IfcIndexedColourMap&#45;&gt;IfcPositiveInteger_1 -->
+<g class="edge" id="edge10">
+<title>IfcIndexedColourMap:ColourIndex1-&gt;IfcPositiveInteger_1:IfcPositiveInteger0</title>
+<path d="M672.5,-553C672.5,-553 727.86,-514.8 749.49,-499.87" fill="none" stroke="black"></path>
+<polygon fill="black" points="751.76,-502.56 758,-494 747.78,-496.8 751.76,-502.56" stroke="black"></polygon>
+</g>
+<!-- IfcNormalisedRatioMeasure_1 -->
+<g class="node" id="node12">
+<title>IfcNormalisedRatioMeasure_1</title>
+<g id="a_node12_11"><a xlink:href="../../../../../../../lexical/IfcNormalisedRatioMeasure.html" xlink:title="IfcNormalisedRatioMeasure">
+<polygon fill="#1976d2" points="747,-654 747,-688 1021,-688 1021,-654 747,-654" stroke="transparent"></polygon>
+<polyline fill="none" points="747,-654 1021,-654 " stroke="black"></polyline>
+<text fill="white" font-family="Arial" font-size="20.00" font-weight="bold" text-anchor="start" x="753" y="-667">IfcNormalisedRatioMeasure</text>
+</a>
+</g>
+<polygon fill="#1976d2" points="1021,-654 1021,-688 1041,-688 1041,-654 1021,-654" stroke="transparent"></polygon>
+<polyline fill="none" points="1021,-654 1041,-654 " stroke="black"></polyline>
+</g>
+<!-- IfcIndexedColourMap&#45;&gt;IfcNormalisedRatioMeasure_1 -->
+<g class="edge" id="edge11">
+<title>IfcIndexedColourMap:Opacity1-&gt;IfcNormalisedRatioMeasure_1:IfcNormalisedRatioMeasure0</title>
+<path d="M672.5,-613C672.5,-613 719.17,-649.83 738.13,-664.79" fill="none" stroke="black"></path>
+<polygon fill="black" points="735.98,-667.55 746,-671 740.32,-662.06 735.98,-667.55" stroke="black"></polygon>
+</g>
+<!-- IfcNormalisedRatioMeasure_2 -->
+<g class="node" id="node13">
+<title>IfcNormalisedRatioMeasure_2</title>
+<g id="a_node13_12"><a xlink:href="../../../../../../../lexical/IfcNormalisedRatioMeasure.html" xlink:title="IfcNormalisedRatioMeasure">
+<polygon fill="#1976d2" points="747,-605 747,-639 1021,-639 1021,-605 747,-605" stroke="transparent"></polygon>
+<polyline fill="none" points="747,-605 1021,-605 " stroke="black"></polyline>
+<text fill="white" font-family="Arial" font-size="20.00" font-weight="bold" text-anchor="start" x="753" y="-618">IfcNormalisedRatioMeasure</text>
+</a>
+</g>
+<polygon fill="#1976d2" points="1021,-605 1021,-639 1041,-639 1041,-605 1021,-605" stroke="transparent"></polygon>
+<polyline fill="none" points="1021,-605 1041,-605 " stroke="black"></polyline>
+</g>
+<!-- IfcIndexedColourMap&#45;&gt;IfcNormalisedRatioMeasure_2 -->
+<g class="edge" id="edge12">
+<title>IfcIndexedColourMap:Opacity1-&gt;IfcNormalisedRatioMeasure_2:IfcNormalisedRatioMeasure0</title>
+<path d="M672.5,-613C672.5,-613 715.58,-618.28 735.78,-620.75" fill="none" stroke="black"></path>
+<polygon fill="black" points="735.65,-624.26 746,-622 736.5,-617.31 735.65,-624.26" stroke="black"></polygon>
+</g>
+<!-- Indexed_Texture_Map -->
+<g class="node" id="node15">
+<title>Indexed_Texture_Map</title>
+<g id="a_node15"><a xlink:href="../../../../../Texture/Texture_Map/Indexed_Texture_Map/content.html" xlink:title="Indexed Texture Map">
+<polygon fill="#aaffaa" points="1002,-295 786,-295 786,-259 1002,-259 1002,-295" stroke="black"></polygon>
+<text font-family="Arial" font-size="14.00" text-anchor="middle" x="894" y="-273.3">Indexed Texture Map</text>
+</a>
+</g>
+</g>
+<!-- IfcIndexedTriangleTextureMap&#45;&gt;Indexed_Texture_Map -->
+<g class="edge" id="edge14">
+<title>IfcIndexedTriangleTextureMap-&gt;Indexed_Texture_Map</title>
+<path d="M703.06,-277C727.74,-277 752.57,-277 775.76,-277" fill="none" stroke="black"></path>
+<polygon fill="black" points="775.95,-280.5 785.95,-277 775.95,-273.5 775.95,-280.5" stroke="black"></polygon>
+</g>
+<!-- IfcNormalisedRatioMeasure_0 -->
+<g class="node" id="node14">
+<title>IfcNormalisedRatioMeasure_0</title>
+<g id="a_node14_13"><a xlink:href="../../../../../../../lexical/IfcNormalisedRatioMeasure.html" xlink:title="IfcNormalisedRatioMeasure">
+<polygon fill="#1976d2" points="1093,-524 1093,-558 1367,-558 1367,-524 1093,-524" stroke="transparent"></polygon>
+<polyline fill="none" points="1093,-524 1367,-524 " stroke="black"></polyline>
+<text fill="white" font-family="Arial" font-size="20.00" font-weight="bold" text-anchor="start" x="1099" y="-537">IfcNormalisedRatioMeasure</text>
+</a>
+</g>
+<polygon fill="#1976d2" points="1367,-524 1367,-558 1387,-558 1387,-524 1367,-524" stroke="transparent"></polygon>
+<polyline fill="none" points="1367,-524 1387,-524 " stroke="black"></polyline>
+</g>
+<!-- IfcColourRgbList&#45;&gt;IfcNormalisedRatioMeasure_0 -->
+<g class="edge" id="edge13">
+<title>IfcColourRgbList:ColourList1-&gt;IfcNormalisedRatioMeasure_0:IfcNormalisedRatioMeasure0</title>
+<path d="M1042,-541C1042,-541 1067.27,-541 1081.88,-541" fill="none" stroke="black"></path>
+<polygon fill="black" points="1082,-544.5 1092,-541 1082,-537.5 1082,-544.5" stroke="black"></polygon>
+</g>
+</g>
+</svg></div><figcaption>Figure 4.2.2.3.3.2.1.A<a class="link" href="#Figure-4.2.2.3.3.2.1.A"><i data-feather="link"></i></a></figcaption></figure>
+</div>
+<div class="col-md-2 rightpanel">
+<div class="card fluid shadowed">
+<p>
+<button class="button primary" data-tf-iframe-props="title=Feedback on IFC 4.4" data-tf-opacity="100" data-tf-popup="PZ1VdVG9" data-tf-size="70">Provide feedback on IFC 4.4</button>
+</p>
+<p>
+<small>
+<span id="contributors">2 contributor(s):
+<img alt="Ghesselink (publish workflow)" class="contributor-icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj4KICA8Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxNiIgZmlsbD0iIzljYTNhZiIvPgogIDx0ZXh0IHg9IjE2IiB5PSIxNiIKICAgICAgICB0ZXh0LWFuY2hvcj0ibWlkZGxlIgogICAgICAgIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIgogICAgICAgIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIgogICAgICAgIGZvbnQtc2l6ZT0iMTEiCiAgICAgICAgZm9udC13ZWlnaHQ9IjYwMCIKICAgICAgICBmaWxsPSJ3aGl0ZSI+R1c8L3RleHQ+Cjwvc3ZnPg==" title="Ghesselink (publish workflow)"/><img alt="bSI-Bot" class="contributor-icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj4KICA8Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxNiIgZmlsbD0iIzljYTNhZiIvPgogIDx0ZXh0IHg9IjE2IiB5PSIxNiIKICAgICAgICB0ZXh0LWFuY2hvcj0ibWlkZGxlIgogICAgICAgIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIgogICAgICAgIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIgogICAgICAgIGZvbnQtc2l6ZT0iMTEiCiAgICAgICAgZm9udC13ZWlnaHQ9IjYwMCIKICAgICAgICBmaWxsPSJ3aGl0ZSI+QkI8L3RleHQ+Cjwvc3ZnPg==" title="bSI-Bot"/> </span><br/>
+<span id="last-change">Last change: <em>IFC PR replay base</em> by Ghesselink (publish workflow) on 2026-11-29T23:40:53Z</span>
+</small>
+</p>
+<p>
+<small>
+                            This is a preview version of the IFC specification where open 'Pull Requests' are being integrated into a temporary version. Therefore, the direct edit button that you might have seen on other editions is not available, but we invite you to provide feedback using the button above.
+                        </small>
+</p>
+</div>
+<div class="card fluid shadowed hidden" id="section-navigation">
+<p>
+</p><center><small>Jump to section</small></center>
+<ol class="referenced-list small"></ol>
+</div>
+</div>
+</div>
+<div class="row">
+<footer>
+<p>
+<a href="http://creativecommons.org/licenses/by-nd/4.0/" rel="license"><img alt="Creative Commons License" src="../../../../../../../assets/lib/img/cc-by-nd-4.0-88x31.png" style="border-width:0"/></a>
+<small>
+                        Copyright © 1996-2025 buildingSMART International Limited. Some rights reserved. Any technical documentation made available by buildingSMART International Limited is the copyrighted work of buildingSMART International Limited and is owned by buildingSMART International Limited. The Industry Foundation Classes are published under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Read the <a href="https://creativecommons.org/licenses/by-nd/4.0/legalcode">full license text here</a>. For more information please refer to our <a href="https://app.box.com/s/rg081ahyq1euw8uw6efql6m2fcofm558">IP Policy.</a>
+</small>
+</p>
+<a class="button" id="back-to-top"><i data-feather="arrow-up-circle"></i></a>
+</footer>
+</div>
+</div>
+<script>
+        window.appconfig = {
+            'path': 'docs/templates/Partial Templates/Geometry/Surface Model Geometry/Tessellated Geometry/Triangulated Geometry/Triangulated Geometry With Textures/README.md',
+            'base': '',
+            'repo': 'buildingSMART/IFC4.x-development',
+            'resourceApi': null,
+        };
+    </script>
+<script>
+        window.MathJax = {
+            loader: {
+                load: ['output/svg']
+            },
+            startup: {
+                output: 'svg',
+            },
+        };
+    </script>
+<script src="../../../../../../../assets/lib/feather-icons/feather.min.js"></script>
+<script src="//embed.typeform.com/next/embed.js"></script> <script async="" id="MathJax-script" src="../../../../../../../assets/lib/mathjax/tex-mml-svg.js"></script>
+<script src="../../../../../../../assets/js/app.js" type="text/javascript"></script>
+</body>
+</html>
