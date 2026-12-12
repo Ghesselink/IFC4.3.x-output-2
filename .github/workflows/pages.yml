@@ -4,7 +4,6 @@ on:
   push:
     branches: [bunny-test]
   pull_request:
-  # Started by hand, the Bunny job uploads every file, not only the changed ones.
   workflow_dispatch:
 
 permissions:
@@ -16,7 +15,7 @@ concurrency:
 
 jobs:
   build:
-    if: false  # fork test: no Pages build or deploy here
+    if: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
