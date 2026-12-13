@@ -1,20 +1,22 @@
 """Send the site to a Bunny storage zone and clear the pull zone's cache.
 
 Uploads the files that changed since the commit the zone holds and deletes the
-ones that were removed; with --all it uploads every file. The generated front
-page is always uploaded as index.html.
+ones that were removed; with --all it uploads every file and deletes the same
+ones. The generated front page is always uploaded as index.html.
 
 The zone remembers its commit in deployed-commit.txt, written after an upload
 without failures. A run that failed or was skipped is therefore made up for by
 the next one. Without that file, or when its commit cannot be fetched, every
-file is uploaded.
+file is uploaded and none is deleted: files that were removed from the
+repository in the meantime stay in the zone.
 
 Environment:
     BUNNY_STORAGE_ZONE   name of the storage zone
     BUNNY_STORAGE_KEY    password of the storage zone
-    BUNNY_STORAGE_HOST   optional, default storage.bunnycdn.com
-    BUNNY_API_KEY        optional account API key; with BUNNY_PULL_ZONE_ID the
-    BUNNY_PULL_ZONE_ID   cache of that pull zone is purged after the upload
+    BUNNY_STORAGE_HOST   optional, only for a zone whose main region is not the
+                         German one (default storage.bunnycdn.com)
+    BUNNY_API_KEY        optional API key that may purge; with BUNNY_PULL_ZONE_ID
+    BUNNY_PULL_ZONE_ID   the cache of that pull zone is purged after the upload
 """
 
 import argparse
@@ -32,6 +34,7 @@ EXCLUDED = (".git/", ".github/", "scripts/", "_site/")
 MARKER = "deployed-commit.txt"
 RESERVED = ("index.html", MARKER)  # written by this script, never taken from the checkout
 PROGRESS_SECONDS = 60
+NO_DELETES = "every file is uploaded, files removed from the repository stay in the zone"
 local = threading.local()
 lock = threading.Lock()
 failures = []
@@ -46,7 +49,7 @@ def connection(host, scheme, fresh=False):
 
 
 def request(method, host, path, key, body=None, scheme="https", want_body=False):
-    """Send one request with retries; return the last HTTP status (0 on network error).
+    """Send one request with retries; return the last HTTP status (0 when none came).
 
     body is a file path or bytes. With want_body the result is (status, response body).
     """
@@ -72,13 +75,19 @@ def request(method, host, path, key, body=None, scheme="https", want_body=False)
             status = response.status
             if status < 500 and status != 429:
                 break
-        except (OSError, http.client.HTTPException):
+        except (OSError, http.client.HTTPException) as error:
             status, answer = 0, b""
+            local.error = f"{type(error).__name__}: {error}"
         if attempt < 3:
             with lock:
                 progress["retries"] += 1
             time.sleep(2 * (attempt + 1))
     return (status, answer) if want_body else status
+
+
+def outcome(status):
+    """Words for the status that request() just returned in this thread."""
+    return f"HTTP {status}" if status else local.error
 
 
 def tick():
@@ -109,19 +118,26 @@ def deployed_commit(root, host, zone, key, scheme):
         print(f"no {MARKER} in the zone yet")
         return None
     if status != 200:
-        raise SystemExit(f"FAILED reading {MARKER}: HTTP {status}")
+        raise SystemExit(f"FAILED reading {MARKER}: {outcome(status)}")
     commit = answer.decode("ascii", "replace").strip()
     if len(commit) != 40 or any(char not in "0123456789abcdef" for char in commit):
-        print(f"{MARKER} does not hold a commit")
+        print(f"::warning::{MARKER} does not hold a commit: {NO_DELETES}")
         return None
-    if not have_commit(root, commit):
+    said = ""
+    for wait in (0, 5, 15):
+        if have_commit(root, commit):
+            return commit
+        time.sleep(wait)
         # A shallow checkout has only the newest commit; fetch the one the zone holds.
-        subprocess.run(["git", "fetch", "--quiet", "--depth", "1", "origin", commit], cwd=root,
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    if not have_commit(root, commit):
-        print(f"the zone holds {commit[:9]}, which cannot be fetched")
-        return None
-    return commit
+        said = subprocess.run(
+            ["git", "fetch", "--quiet", "--depth", "1", "origin", commit], cwd=root,
+            stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+        ).stderr.decode(errors="replace").strip()
+    if have_commit(root, commit):
+        return commit
+    print(f"::warning::the zone holds {commit[:9]}, which cannot be fetched: {NO_DELETES}")
+    print(said)
+    return None
 
 
 def included(path):
@@ -158,32 +174,30 @@ def main(argv=None):
     parser.add_argument("--index", type=Path, required=True,
                         help="generated front page, uploaded as index.html")
     parser.add_argument("--before", help="compare with this commit instead of the one the zone holds")
-    parser.add_argument("--after", default="HEAD")
     parser.add_argument("--all", action="store_true", help="upload every file")
     parser.add_argument("--threads", type=int, default=64)
     args = parser.parse_args(argv)
 
     zone = os.environ["BUNNY_STORAGE_ZONE"]
-    key = os.environ["BUNNY_STORAGE_KEY"]
+    key = os.environ["BUNNY_STORAGE_KEY"].strip()
     host = os.environ.get("BUNNY_STORAGE_HOST") or "storage.bunnycdn.com"
     scheme = os.environ.get("BUNNY_SCHEME", "https")  # http only in the tests
     root = args.root.resolve()
 
-    after = subprocess.run(["git", "rev-parse", f"{args.after}^{{commit}}"], cwd=root, check=True,
+    after = subprocess.run(["git", "rev-parse", "HEAD^{commit}"], cwd=root, check=True,
                            stdout=subprocess.PIPE).stdout.decode().strip()
-    before = None
-    if not args.all:
-        if args.before:
-            before = args.before if have_commit(root, args.before) else None
-        else:
-            before = deployed_commit(root, host, zone, key, scheme)
+    if args.before:
+        before = args.before if have_commit(root, args.before) else None
+    else:
+        before = deployed_commit(root, host, zone, key, scheme)
     if before is None:
-        if not args.all:
-            print("uploading every file")
+        print("uploading every file")
         upload, delete = all_files(root), []
     else:
         print(f"the zone holds {before[:9]}, sending the changes up to {after[:9]}")
         upload, delete = changed_files(root, before, after)
+        if args.all:
+            upload = all_files(root)  # every file, and still the deletions
     upload = [path for path in upload if path not in RESERVED]
     delete = [path for path in delete if path not in RESERVED]
     print(f"{len(upload)} files to upload, {len(delete)} to delete, plus index.html", flush=True)
@@ -192,23 +206,23 @@ def main(argv=None):
         status = request("PUT", host, "/" + quote(f"{zone}/{path}"), key, source, scheme)
         if status not in (200, 201):
             with lock:
-                failures.append(f"upload {path}: HTTP {status}")
+                failures.append(f"upload {path}: {outcome(status)}")
         tick()
 
     def remove(path):
         status = request("DELETE", host, "/" + quote(f"{zone}/{path}"), key, None, scheme)
         if status not in (200, 404):
             with lock:
-                failures.append(f"delete {path}: HTTP {status}")
+                failures.append(f"delete {path}: {outcome(status)}")
         tick()
 
     progress.update(done=0, total=len(upload) + len(delete) + 1, retries=0)
     progress["start"] = progress["shown"] = time.monotonic()
     with ThreadPoolExecutor(args.threads) as pool:
-        for path in upload:
-            pool.submit(send, path, root / path)
-        for path in delete:
-            pool.submit(remove, path)
+        jobs = {pool.submit(send, path, root / path): path for path in upload}
+        jobs.update({pool.submit(remove, path): path for path in delete})
+    # An error that send and remove did not foresee must not pass for a success.
+    failures.extend(f"{path}: {job.exception()!r}" for job, path in jobs.items() if job.exception())
     # The front page last, so it never points at files that are not there yet.
     send("index.html", args.index)
     minutes = (time.monotonic() - progress["start"]) / 60
@@ -223,20 +237,20 @@ def main(argv=None):
     # Only now does the zone hold this commit completely.
     status = request("PUT", host, "/" + quote(f"{zone}/{MARKER}"), key, (after + "\n").encode(), scheme)
     if status not in (200, 201):
-        print(f"FAILED writing {MARKER}: HTTP {status}")
+        print(f"FAILED writing {MARKER}: {outcome(status)}")
         return 1
 
-    api_key = os.environ.get("BUNNY_API_KEY")
+    api_key = os.environ.get("BUNNY_API_KEY", "").strip()
     pull_zone = os.environ.get("BUNNY_PULL_ZONE_ID")
     if api_key and pull_zone:
         api_host = os.environ.get("BUNNY_API_HOST") or "api.bunny.net"
         status = request("POST", api_host, f"/pullzone/{pull_zone}/purgeCache", api_key, None, scheme)
         if status not in (200, 204):
-            print(f"FAILED purge of pull zone {pull_zone}: HTTP {status}")
+            print(f"FAILED purge of pull zone {pull_zone}: {outcome(status)}")
             return 1
         print(f"purged the cache of pull zone {pull_zone}")
     else:
-        print("no BUNNY_API_KEY / BUNNY_PULL_ZONE_ID: cache not purged")
+        print("::warning::no BUNNY_API_KEY / BUNNY_PULL_ZONE_ID: cache not purged")
     print("done")
     return 0
 
