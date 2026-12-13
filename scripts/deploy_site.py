@@ -31,9 +31,11 @@ from urllib.parse import quote
 EXCLUDED = (".git/", ".github/", "scripts/", "_site/")
 MARKER = "deployed-commit.txt"
 RESERVED = ("index.html", MARKER)  # written by this script, never taken from the checkout
+PROGRESS_SECONDS = 60
 local = threading.local()
 lock = threading.Lock()
 failures = []
+progress = {"done": 0, "total": 0, "retries": 0, "start": 0.0, "shown": 0.0}
 
 
 def connection(host, scheme, fresh=False):
@@ -72,8 +74,24 @@ def request(method, host, path, key, body=None, scheme="https", want_body=False)
                 break
         except (OSError, http.client.HTTPException):
             status, answer = 0, b""
-        time.sleep(2 * (attempt + 1))
+        if attempt < 3:
+            with lock:
+                progress["retries"] += 1
+            time.sleep(2 * (attempt + 1))
     return (status, answer) if want_body else status
+
+
+def tick():
+    """Count one finished file and print a progress line once a minute."""
+    with lock:
+        progress["done"] += 1
+        now = time.monotonic()
+        if now - progress["shown"] < PROGRESS_SECONDS:
+            return
+        progress["shown"] = now
+        rate = progress["done"] / max(now - progress["start"], 0.001)
+        print(f"{progress['done']} of {progress['total']} done, {rate:.0f} per second, "
+              f"{progress['retries']} retries, {len(failures)} failed", flush=True)
 
 
 def have_commit(root, commit):
@@ -142,7 +160,7 @@ def main(argv=None):
     parser.add_argument("--before", help="compare with this commit instead of the one the zone holds")
     parser.add_argument("--after", default="HEAD")
     parser.add_argument("--all", action="store_true", help="upload every file")
-    parser.add_argument("--threads", type=int, default=32)
+    parser.add_argument("--threads", type=int, default=64)
     args = parser.parse_args(argv)
 
     zone = os.environ["BUNNY_STORAGE_ZONE"]
@@ -175,13 +193,17 @@ def main(argv=None):
         if status not in (200, 201):
             with lock:
                 failures.append(f"upload {path}: HTTP {status}")
+        tick()
 
     def remove(path):
         status = request("DELETE", host, "/" + quote(f"{zone}/{path}"), key, None, scheme)
         if status not in (200, 404):
             with lock:
                 failures.append(f"delete {path}: HTTP {status}")
+        tick()
 
+    progress.update(done=0, total=len(upload) + len(delete) + 1, retries=0)
+    progress["start"] = progress["shown"] = time.monotonic()
     with ThreadPoolExecutor(args.threads) as pool:
         for path in upload:
             pool.submit(send, path, root / path)
@@ -189,6 +211,9 @@ def main(argv=None):
             pool.submit(remove, path)
     # The front page last, so it never points at files that are not there yet.
     send("index.html", args.index)
+    minutes = (time.monotonic() - progress["start"]) / 60
+    print(f"{progress['done']} of {progress['total']} done in {minutes:.1f} minutes, "
+          f"{progress['retries']} retries, {len(failures)} failed", flush=True)
 
     for line in failures[:50]:
         print("FAILED", line)

@@ -2,7 +2,7 @@ name: Build and deploy Pages
 
 on:
   push:
-    branches: [bunny-test]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -15,7 +15,6 @@ concurrency:
 
 jobs:
   build:
-    if: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -49,25 +48,3 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/deploy-pages@v4
         id: deployment
-
-  bunny:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/bunny-test' && vars.BUNNY_STORAGE_ZONE != ''
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
-        with:
-          python-version: '3.12'
-      - name: Resolve and validate index URLs
-        run: python scripts/build_index.py --output "${{ runner.temp }}/index.html"
-      - name: Upload to Bunny
-        env:
-          BUNNY_STORAGE_ZONE: ${{ vars.BUNNY_STORAGE_ZONE }}
-          BUNNY_STORAGE_HOST: ${{ vars.BUNNY_STORAGE_HOST }}
-          BUNNY_PULL_ZONE_ID: ${{ vars.BUNNY_PULL_ZONE_ID }}
-          BUNNY_STORAGE_KEY: ${{ secrets.BUNNY_STORAGE_KEY }}
-          BUNNY_API_KEY: ${{ secrets.BUNNY_API_KEY }}
-        run: |
-          python scripts/bunny_sync.py --index "${{ runner.temp }}/index.html" \
-            ${{ github.event_name == 'workflow_dispatch' && '--all' || '' }}
